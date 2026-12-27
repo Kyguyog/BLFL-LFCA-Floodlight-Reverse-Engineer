@@ -13,8 +13,10 @@ Example:
 ```yaml
 external_components:
   - source:
-      type: local
-      path: components
+      type: git
+      url: https://github.com/Kyguyog/BLFL-LFCA-Floodlight-Reverse-Engineer
+      ref: main
+    components: [brmesh_proxy]
 
 brmesh_proxy:
   controller_host: 192.168.1.10

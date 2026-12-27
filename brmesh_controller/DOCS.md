@@ -36,6 +36,9 @@ BRMesh control advertisements for this app.
 - `proxy_listen_port`: UDP port on which the app receives BLE advertisements
   forwarded by proxies (default `18181`).
 
+The ESPHome proxy component is available directly from this GitHub repository
+through `external_components`; no local component copying is required.
+
 Save the options, start the app, and inspect its Log tab. The new light should
 appear under the **BRMesh Floodlights** integration.
 
