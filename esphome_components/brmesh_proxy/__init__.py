@@ -25,6 +25,9 @@ CONFIG_SCHEMA = cv.Schema(
 
 
 async def to_code(config):
+    # ESPHome 2026.2+ selectively compiles Arduino libraries. NimBLEDevice.h
+    # is provided by the Arduino BLE library and must be enabled explicitly.
+    cg.add_library("BLE", None)
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
     cg.add(var.set_controller_host(config[CONF_CONTROLLER_HOST]))
