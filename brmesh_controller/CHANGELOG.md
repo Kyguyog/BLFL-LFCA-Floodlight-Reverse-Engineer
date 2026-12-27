@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.6
+
+- Fix rediscovery after deleting a light. The native integration now forgets
+  removed UIDs and creates the entity again when the light is paired later.
+
+## 0.8.5
+
+- Bundle and automatically install the native Home Assistant integration from
+  the app; HACS is no longer required.
+- Fix entity names so lights display as `Light 0679` instead of their internal
+  device identifier.
+- Handle Home Assistant's `white` light command and send the fixed-white
+  payload to BLFL-LFCA floodlights.
+- Use the proven short power command for plain on/off requests.
+- Remove individual lights from the controller storage and Home Assistant's
+  entity/device registries.
+- Keep automatic pairing enabled. Already paired lights now log that they are
+  skipping a redundant re-pair instead of incorrectly saying pairing is
+  disabled.
+
 ## 0.6.0
 
 - Combine RGB and fixed-white controls into each original Home Assistant light

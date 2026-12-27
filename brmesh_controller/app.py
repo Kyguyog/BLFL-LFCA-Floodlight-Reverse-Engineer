@@ -34,7 +34,7 @@ from brmesh_protocol import (
 )
 
 
-VERSION = "0.8.5"
+VERSION = "0.8.6"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 LOG = logging.getLogger("brmesh-controller")
 
@@ -359,7 +359,7 @@ class Bridge:
                     LOG.info("Pairing %s to mesh address %d", light.name, light.address)
             else:
                 LOG.info(
-                    "Found %s at %d dBm; automatic pairing is disabled",
+                    "Found %s at %d dBm; already paired, skipping re-pair",
                     light.name,
                     rssi,
                 )

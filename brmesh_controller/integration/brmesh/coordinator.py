@@ -30,6 +30,10 @@ class BRMeshCoordinator(DataUpdateCoordinator):
                 data = await response.json()
                 current = {item["uid"] for item in data.get("lights", [])}
                 for kind, (known, adder, factory) in self._dynamic_adders.items():
+                    # The controller can remove a light and later rediscover
+                    # it with the same UID. Forget backend-removed UIDs or
+                    # they will never be offered to Home Assistant again.
+                    known.intersection_update(current)
                     new_uids = current - known
                     if new_uids:
                         adder([factory(uid) for uid in new_uids])
@@ -69,6 +73,8 @@ class BRMeshCoordinator(DataUpdateCoordinator):
         async with self.session.delete(f"{self.url}/api/light/{uid}", headers=headers, timeout=5) as response:
             if response.status != 200:
                 raise UpdateFailed(f"BRMesh removal returned HTTP {response.status}")
+        for known, _adder, _factory in self._dynamic_adders.values():
+            known.discard(uid)
         await self.async_request_refresh()
         for entity in list(self._live_entities.pop(uid, set())):
             if entity.hass is not None:
