@@ -42,14 +42,16 @@ and proven to run with the phone/controller absent.
 ## Home Assistant OS
 
 [`brmesh_controller`](brmesh_controller/) is an installable Home Assistant OS
-App (formerly called an add-on). It obtains broker credentials from Supervisor,
-publishes MQTT-discovered RGB/brightness lights and a **Scan for lights**
-button, and transmits through the Home Assistant machine's local Bluetooth
-adapter. It scans at startup and can automatically bind lights found in their
-power-on pairing window. See
+App (formerly called an add-on). The companion `custom_components/brmesh`
+integration creates native Home Assistant light entities and a **Scan for
+lights** button over the add-on's local HTTP API. The app transmits through the
+Home Assistant machine's local Bluetooth adapter, scans at startup, and can
+automatically bind lights found in their power-on pairing window. See
 [`brmesh_controller/DOCS.md`](brmesh_controller/DOCS.md) for setup and options.
 
 After this repository is pushed to GitHub, add its URL to the Home Assistant
-App store as a custom repository. For local testing, copy the
-`brmesh_controller` directory into Home Assistant's `/local_apps` directory.
+App store as a custom repository. Install `custom_components/brmesh` into
+Home Assistant's `/config/custom_components/brmesh`, restart Home Assistant,
+and add the **BRMesh Floodlights** integration. Enter the add-on API URL
+(normally `http://<home-assistant-host>:8099`). No MQTT broker is required.
  

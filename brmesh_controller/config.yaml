@@ -1,7 +1,7 @@
 name: BRMesh Floodlight Controller
-version: "0.6.0"
+version: "0.7.0"
 slug: brmesh_controller
-description: Control BLFL-LFCA/FastCon floodlights through MQTT discovery
+description: Control BLFL-LFCA/FastCon floodlights through a native Home Assistant integration
 url: https://github.com/Kyguyog/BLFL-LFCA-Floodlight-Reverse-Engineer/tree/main/brmesh_controller
 arch:
   - aarch64
@@ -19,8 +19,6 @@ full_access: true
 privileged:
   - NET_ADMIN
   - NET_RAW
-services:
-  - mqtt:need
 options:
   mesh_key: ""
   address: 1
@@ -29,8 +27,9 @@ options:
   radio_backend: btmgmt
   keep_manual_light: true
   auto_pair: true
-  advertise_seconds: 1.0
-  mqtt_topic_prefix: brmesh
+  advertise_seconds: 0.2
+  api_port: 8099
+  api_token: ""
 schema:
   mesh_key: password
   address: int(1,4095)
@@ -40,4 +39,5 @@ schema:
   keep_manual_light: bool
   auto_pair: bool
   advertise_seconds: float
-  mqtt_topic_prefix: str
+  api_port: int(1024,65535)
+  api_token: password

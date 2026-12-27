@@ -2,7 +2,7 @@
 
 This app controls and pairs BLFL-LFCA/BroadLink FastCon lights through the
 Bluetooth adapter attached to the Home Assistant OS machine. It creates normal
-Home Assistant light entities through MQTT discovery.
+Home Assistant light entities through the native `brmesh` custom integration.
 
 Each discovered RGBW floodlight is exposed as one entity with **Color** and
 **White** modes. Color controls the RGB LEDs; White switches to the dedicated
@@ -10,10 +10,10 @@ fixed-white LEDs. Brightness and power retain the most recently selected mode.
 
 ## Before installing
 
-Install and start the official **Mosquitto broker** app, then add the **MQTT**
-integration if Home Assistant has not already discovered it. No Home Assistant
-access token or MQTT credentials are needed; Supervisor supplies a dedicated
-MQTT account to this app.
+Install the `custom_components/brmesh` integration, add it from Home Assistant's
+Integrations page, and enter the add-on URL (port 8099 by default). Configure an
+API token in the app and in the integration if the API is not kept on a trusted
+local network.
 
 The Home Assistant machine must have a local Bluetooth adapter that supports
 BLE advertising. An ESPHome Bluetooth proxy cannot transmit these proprietary
@@ -39,16 +39,16 @@ BRMesh control advertisements for this app.
   address and bound to the configured mesh key automatically.
 - `advertise_seconds`: How long each command is repeated. `1.0` is the proven
   reliable value; lower values respond faster but may be less reliable.
-- `mqtt_topic_prefix`: Root topic used by the bridge. Usually leave this as
-  `brmesh`.
+- `api_port`: Local HTTP port used by the native integration.
+- `api_token`: Optional bearer token required by the native integration.
 
 Save the options, start the app, and inspect its Log tab. The new light should
-appear under **Settings > Devices & services > MQTT**.
+appear under the **BRMesh Floodlights** integration.
 
 ## Discovering and pairing lights
 
 The app scans once whenever it starts and creates a **Scan for lights** button
-under the BRMesh Controller MQTT device. A light only answers during its short
+under the BRMesh Controller device. A light only answers during its short
 power-on pairing window:
 
 1. Switch the light off at the wall for at least five seconds.

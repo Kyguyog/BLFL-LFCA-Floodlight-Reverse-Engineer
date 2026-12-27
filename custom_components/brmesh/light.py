@@ -1,0 +1,47 @@
+from homeassistant.components.light import ColorMode, LightEntity
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
+
+from .const import DOMAIN
+
+
+async def async_setup_entry(hass, entry, async_add_entities):
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    async_add_entities([BRMeshLight(coordinator, item["uid"]) for item in coordinator.data.get("lights", [])])
+
+
+class BRMeshLight(CoordinatorEntity, LightEntity):
+    _attr_has_entity_name = True
+    _attr_supported_color_modes = {ColorMode.RGB, ColorMode.WHITE}
+
+    def __init__(self, coordinator, uid):
+        super().__init__(coordinator)
+        self.uid = uid
+        self._attr_unique_id = f"brmesh_{uid}"
+        self._is_on = False
+        self._attr_brightness = 255
+
+    @property
+    def name(self):
+        return self.coordinator.light(self.uid)["name"] if self.coordinator.light(self.uid) else self.uid
+
+    @property
+    def device_info(self):
+        return {"identifiers": {(DOMAIN, self.uid)}, "name": self.name, "manufacturer": "BroadLink FastCon / BRMesh"}
+
+    async def async_turn_on(self, **kwargs):
+        payload = {"state": "ON"}
+        self._is_on = True
+        if "brightness" in kwargs:
+            self._attr_brightness = kwargs["brightness"]
+            payload["brightness"] = kwargs["brightness"]
+        if "rgb_color" in kwargs:
+            r, g, b = kwargs["rgb_color"]; payload["color"] = {"r": r, "g": g, "b": b}
+        await self.coordinator.command(self.uid, payload)
+
+    async def async_turn_off(self, **kwargs):
+        self._is_on = False
+        await self.coordinator.command(self.uid, {"state": "OFF"})
+
+    @property
+    def is_on(self):
+        return self._is_on

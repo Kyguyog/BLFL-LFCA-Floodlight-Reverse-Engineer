@@ -1,20 +1,24 @@
-"""MQTT discovery, control, scanning, and pairing for BRMesh lights."""
+"""BLE control, scanning, and pairing for BRMesh lights.
+
+The Home Assistant custom integration talks to this process over the small
+local HTTP API below.  Keeping the radio process separate is necessary on HA
+OS, where the add-on has the host Bluetooth permissions but Home Assistant's
+container does not.
+"""
 
 from __future__ import annotations
 
 import json
 import logging
 import os
+import http.server
 import queue
 import secrets
 import signal
-import ssl
 import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-
-import paho.mqtt.client as mqtt
 
 from brmesh_protocol import (
     BluezAdvertiser,
@@ -29,7 +33,7 @@ from brmesh_protocol import (
 )
 
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 LOG = logging.getLogger("brmesh-controller")
 
@@ -75,15 +79,17 @@ class Bridge:
         self.auto_pair = env_bool("BRMESH_AUTO_PAIR", True)
         self.keep_manual_light = env_bool("BRMESH_KEEP_MANUAL_LIGHT", True)
         self.manual_address = int(env("BRMESH_ADDRESS"))
-        self.prefix = env("BRMESH_MQTT_PREFIX", "brmesh").strip("/")
-        self.availability_topic = f"{self.prefix}/controller/availability"
-        self.scan_topic = f"{self.prefix}/controller/scan"
         self.store_path = Path(env("BRMESH_STORE_PATH", "/data/devices.json"))
+        self.api_token = env("BRMESH_API_TOKEN", "")
+        self.api_port = int(env("BRMESH_API_PORT", "8099"))
         self.lock = threading.RLock()
         self.scanner_ready = threading.Event()
         self.builder = FastConBuilder(secrets.randbelow(254) + 1)
         self.jobs: queue.Queue[tuple] = queue.Queue(maxsize=32)
+        self.command_condition = threading.Condition()
+        self.pending_commands: dict[int, bytes] = {}
         self.pending_binds: dict[int, str] = {}
+        self.bound_uids: set[str] = set()
         self.last_bind: dict[str, float] = {}
         self.unknown_devices: set[str] = set()
         self.lights = self.load_lights()
@@ -98,18 +104,9 @@ class Bridge:
         self.scanner = BluezScanner(
             self.adapter, self.handle_advertisement, self.scanner_ready.set
         )
-        self.client = mqtt.Client(
-            mqtt.CallbackAPIVersion.VERSION2,
-            client_id="brmesh-controller",
+        self.httpd = http.server.ThreadingHTTPServer(
+            ("0.0.0.0", self.api_port), self._api_handler()
         )
-        username = env("MQTT_USERNAME", "")
-        if username:
-            self.client.username_pw_set(username, env("MQTT_PASSWORD", ""))
-        if env_bool("MQTT_SSL", False):
-            self.client.tls_set(cert_reqs=ssl.CERT_REQUIRED)
-        self.client.will_set(self.availability_topic, "offline", retain=True)
-        self.client.on_connect = self.on_connect
-        self.client.on_message = self.on_message
 
     def load_lights(self) -> list[ManagedLight]:
         lights: list[ManagedLight] = []
@@ -162,138 +159,57 @@ class Bridge:
         except OSError as error:
             LOG.error("Could not save paired lights to %s: %s", self.store_path, error)
 
-    def light_base(self, light: ManagedLight) -> str:
-        if light.uid == f"light_{light.address}":
-            return f"{self.prefix}/{light.uid}"
-        return f"{self.prefix}/light/{light.uid}"
-
-    def light_discovery_topic(self, light: ManagedLight) -> str:
-        return f"homeassistant/light/brmesh/{light.uid}/config"
-
-    def light_discovery_payload(self, light: ManagedLight) -> str:
-        model = (
-            f"FastCon type {light.device_type}"
-            if light.device_type
-            else "BLFL-LFCA Floodlight"
-        )
-        device_identifier = (
-            f"brmesh_{light.address}"
-            if light.uid == f"light_{light.address}"
-            else f"brmesh_{light.uid}"
-        )
-        return json.dumps(
-            {
-                "name": light.name,
-                "unique_id": f"brmesh_{light.uid}",
-                "command_topic": f"{self.light_base(light)}/set",
-                "schema": "json",
-                "brightness": True,
-                "supported_color_modes": ["rgb", "white"],
-                "optimistic": True,
-                "availability_topic": self.availability_topic,
-                "device": {
-                    "identifiers": [device_identifier],
-                    "name": light.name,
-                    "manufacturer": "BroadLink FastCon / BRMesh",
-                    "model": model,
-                    "via_device": "brmesh_controller",
-                },
-                "origin": {
-                    "name": "BRMesh Floodlight Controller",
-                    "sw_version": VERSION,
-                    "support_url": "https://github.com/Kyguyog/BLFL-LFCA-Floodlight-Reverse-Engineer",
-                },
-            },
-            separators=(",", ":"),
-        )
-
-    def scan_discovery_payload(self) -> str:
-        return json.dumps(
-            {
-                "name": "Scan for lights",
-                "unique_id": "brmesh_controller_scan",
-                "command_topic": self.scan_topic,
-                "payload_press": "SCAN",
-                "availability_topic": self.availability_topic,
-                "icon": "mdi:magnify-scan",
-                "device": {
-                    "identifiers": ["brmesh_controller"],
-                    "name": "BRMesh Controller",
-                    "manufacturer": "BroadLink FastCon / BRMesh",
-                    "model": "Home Assistant OS controller",
-                    "sw_version": VERSION,
-                },
-                "origin": {
-                    "name": "BRMesh Floodlight Controller",
-                    "sw_version": VERSION,
-                    "support_url": "https://github.com/Kyguyog/BLFL-LFCA-Floodlight-Reverse-Engineer",
-                },
-            },
-            separators=(",", ":"),
-        )
+    def light_json(self, light: ManagedLight) -> dict:
+        return {"uid": light.uid, "name": light.name, "address": light.address,
+                "device_type": light.device_type, "paired": bool(light.device_id and light.device_key)}
 
     def publish_light(self, light: ManagedLight) -> None:
-        self.client.subscribe(f"{self.light_base(light)}/set")
-        # Remove the temporary separate white entity used by versions 0.5.1-3.
-        self.client.publish(
-            f"homeassistant/light/brmesh/{light.uid}_white/config",
-            "",
-            retain=True,
-        )
-        self.client.publish(
-            self.light_discovery_topic(light),
-            self.light_discovery_payload(light),
-            retain=True,
-        )
+        """Compatibility hook for discovery code; native HA polls status."""
 
-    def on_connect(self, client, userdata, flags, reason_code, properties) -> None:
-        if reason_code != 0:
-            LOG.error("MQTT connection failed: %s", reason_code)
-            return
-        LOG.info("Connected to MQTT; publishing Home Assistant discovery")
-        client.subscribe(self.scan_topic)
-        client.publish(
-            "homeassistant/button/brmesh/scan/config",
-            self.scan_discovery_payload(),
-            retain=True,
-        )
-        if not self.keep_manual_light:
-            client.publish(
-                f"homeassistant/light/brmesh/light_{self.manual_address}/config",
-                "",
-                retain=True,
-            )
-        with self.lock:
-            for light in self.lights:
-                self.publish_light(light)
-        client.publish(self.availability_topic, "online", retain=True)
-        threading.Thread(
-            target=self.start_scan,
-            kwargs={"source": "startup"},
-            name="startup-scan",
-            daemon=True,
-        ).start()
+    def _api_handler(self):
+        bridge = self
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, fmt, *args):
+                LOG.info("HTTP: " + fmt, *args)
 
-    def on_message(self, client, userdata, message) -> None:
-        if message.topic == self.scan_topic:
-            self.start_scan(source="Home Assistant button")
-            return
-        try:
-            payload = json.loads(message.payload)
-            with self.lock:
-                light = next(
-                    item
-                    for item in self.lights
-                    if message.topic == f"{self.light_base(item)}/set"
-                )
-                command = light.state.command_from_json(payload)
-                self.enqueue(("light", light.address, command))
-        except StopIteration:
-            LOG.warning("Ignoring command for unknown MQTT topic %s", message.topic)
-        except (json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
-            LOG.error("Ignoring invalid light command: %s", error)
+            def authorized(self):
+                return not bridge.api_token or self.headers.get("Authorization") == f"Bearer {bridge.api_token}"
+
+            def reply(self, status, value):
+                body = json.dumps(value).encode()
+                self.send_response(status); self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+
+            def do_GET(self):
+                if not self.authorized(): return self.reply(401, {"error": "unauthorized"})
+                if self.path != "/api/status": return self.reply(404, {"error": "not found"})
+                with bridge.lock: lights = [bridge.light_json(light) for light in bridge.lights]
+                self.reply(200, {"version": VERSION, "lights": lights})
+
+            def do_POST(self):
+                if not self.authorized(): return self.reply(401, {"error": "unauthorized"})
+                length = int(self.headers.get("Content-Length", "0"))
+                try: payload = json.loads(self.rfile.read(length) or b"{}")
+                except (ValueError, TypeError): return self.reply(400, {"error": "invalid JSON"})
+                if self.path == "/api/scan":
+                    bridge.start_scan(source="Home Assistant"); return self.reply(202, {"ok": True})
+                prefix = "/api/light/"
+                if not self.path.startswith(prefix) or not self.path.endswith("/command"):
+                    return self.reply(404, {"error": "not found"})
+                uid = self.path[len(prefix):-len("/command")]
+                with bridge.lock: light = next((item for item in bridge.lights if item.uid == uid), None)
+                if light is None: return self.reply(404, {"error": "unknown light"})
+                try: command = light.state.command_from_json(payload)
+                except (KeyError, TypeError, ValueError) as error: return self.reply(400, {"error": str(error)})
+                bridge.enqueue(("light", light.address, command)); self.reply(202, {"ok": True})
+        return Handler
 
     def enqueue(self, job: tuple) -> None:
+        if job[0] == "light":
+            with self.command_condition:
+                self.pending_commands[job[1]] = job[2]
+                self.command_condition.notify()
+            return
         try:
             self.jobs.put_nowait(job)
         except queue.Full:
@@ -325,6 +241,7 @@ class Bridge:
                 bytes.fromhex(light.device_id),
                 light.address,
                 bytes.fromhex(light.device_key),
+                0,
             )
         )
         return True
@@ -335,6 +252,7 @@ class Bridge:
             with self.lock:
                 uid = self.pending_binds.pop(heartbeat.address, None)
                 if uid is not None:
+                    self.bound_uids.add(uid)
                     light = next((item for item in self.lights if item.uid == uid), None)
                     if light is not None:
                         LOG.info(
@@ -401,7 +319,7 @@ class Bridge:
                 self.save_lights()
                 self.publish_light(light)
 
-            if self.auto_pair:
+            if self.auto_pair and light.uid not in self.bound_uids:
                 if self.queue_bind(light):
                     LOG.info("Pairing %s to mesh address %d", light.name, light.address)
             else:
@@ -413,13 +331,20 @@ class Bridge:
 
     def worker(self) -> None:
         while True:
-            job = self.jobs.get()
+            try:
+                job = self.jobs.get_nowait()
+            except queue.Empty:
+                with self.command_condition:
+                    while not self.pending_commands:
+                        self.command_condition.wait()
+                    address, command = self.pending_commands.popitem()
+                job = ("light", address, command)
             try:
                 if job[0] == "scan":
                     frame = self.builder.scan()
                     description = "FastCon discovery scan"
                 elif job[0] == "bind":
-                    _, device_id, address, device_key = job
+                    _, device_id, address, device_key, attempt = job
                     frame = self.builder.bind(device_id, address, self.key, device_key)
                     description = f"pairing command for address {address}"
                 else:
@@ -428,10 +353,22 @@ class Bridge:
                     description = f"light command to address {address}"
                 self.advertiser.send(frame)
                 LOG.info("Sent %s", description)
+                if job[0] == "bind" and attempt == 0:
+                    _, device_id, address, device_key, _ = job
+                    threading.Thread(target=self.retry_bind, args=(device_id, address, device_key), daemon=True).start()
             except Exception:
                 LOG.exception("Bluetooth transmission failed")
             finally:
-                self.jobs.task_done()
+                if job[0] != "light":
+                    self.jobs.task_done()
+
+    def retry_bind(self, device_id: bytes, address: int, device_key: bytes) -> None:
+        for attempt in range(1, 5):
+            time.sleep(1.0)
+            with self.lock:
+                if address not in self.pending_binds:
+                    return
+            self.enqueue(("bind", device_id, address, device_key, attempt))
 
     def scanner_worker(self) -> None:
         try:
@@ -446,24 +383,18 @@ class Bridge:
         threading.Thread(
             target=self.worker, name="bluetooth-worker", daemon=True
         ).start()
-        host = env("MQTT_HOST")
-        port = int(env("MQTT_PORT", "1883"))
-        LOG.info(
-            "Loaded %d light(s); connecting to MQTT at %s:%d",
-            len(self.lights),
-            host,
-            port,
-        )
-        self.client.connect(host, port, keepalive=60)
-        self.client.loop_forever(retry_first_connection=True)
+        LOG.info("Loaded %d light(s); native API listening on port %d", len(self.lights), self.api_port)
+        threading.Thread(target=self.httpd.serve_forever, name="native-api", daemon=True).start()
+        threading.Thread(target=self.start_scan, kwargs={"source": "startup"}, name="startup-scan", daemon=True).start()
+        while True:
+            time.sleep(3600)
 
 
 def main() -> None:
     bridge = Bridge()
 
     def stop(signum, frame) -> None:
-        bridge.client.publish(bridge.availability_topic, "offline", retain=True)
-        bridge.client.disconnect()
+        bridge.httpd.shutdown()
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
