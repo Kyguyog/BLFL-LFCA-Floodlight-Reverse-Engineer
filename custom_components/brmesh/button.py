@@ -41,3 +41,11 @@ class BRMeshRemoveButton(CoordinatorEntity, ButtonEntity):
 
     async def async_press(self):
         await self.coordinator.remove_light(self.uid)
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.coordinator.register_entity(self.uid, self)
+
+    async def async_will_remove_from_hass(self):
+        self.coordinator.unregister_entity(self.uid, self)
+        await super().async_will_remove_from_hass()

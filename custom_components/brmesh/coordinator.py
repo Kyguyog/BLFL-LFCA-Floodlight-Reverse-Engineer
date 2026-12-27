@@ -14,6 +14,7 @@ class BRMeshCoordinator(DataUpdateCoordinator):
         self.token = token
         self.session = aiohttp.ClientSession()
         self._dynamic_adders = {}
+        self._live_entities = {}
         super().__init__(hass, logging.getLogger(__name__), name="BRMesh", update_interval=timedelta(seconds=2))
 
     async def _async_update_data(self):
@@ -40,6 +41,12 @@ class BRMeshCoordinator(DataUpdateCoordinator):
         known = {item["uid"] for item in (self.data or {}).get("lights", [])}
         self._dynamic_adders[kind] = (known, adder, factory)
 
+    def register_entity(self, uid, entity):
+        self._live_entities.setdefault(uid, set()).add(entity)
+
+    def unregister_entity(self, uid, entity):
+        self._live_entities.get(uid, set()).discard(entity)
+
     async def command(self, uid, payload):
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
         async with self.session.post(f"{self.url}/api/light/{uid}/command", json=payload, headers=headers, timeout=5) as response:
@@ -59,6 +66,9 @@ class BRMeshCoordinator(DataUpdateCoordinator):
             if response.status != 200:
                 raise UpdateFailed(f"BRMesh removal returned HTTP {response.status}")
         await self.async_request_refresh()
+        for entity in list(self._live_entities.pop(uid, set())):
+            if entity.hass is not None:
+                await entity.async_remove(force_remove=True)
 
     async def async_close(self):
         await self.session.close()

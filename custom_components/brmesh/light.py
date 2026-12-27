@@ -50,3 +50,11 @@ class BRMeshLight(CoordinatorEntity, LightEntity):
     @property
     def available(self):
         return self.coordinator.light(self.uid) is not None and super().available
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.coordinator.register_entity(self.uid, self)
+
+    async def async_will_remove_from_hass(self):
+        self.coordinator.unregister_entity(self.uid, self)
+        await super().async_will_remove_from_hass()

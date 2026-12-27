@@ -23,5 +23,5 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return self.async_create_entry(title="BRMesh Floodlights", data={CONF_URL: url, CONF_TOKEN: user_input.get(CONF_TOKEN, "")})
             except (aiohttp.ClientError, TimeoutError):
                 errors["base"] = "cannot_connect"
-        schema = vol.Schema({vol.Required(CONF_URL, default="http://brmesh_controller:8099"): str, vol.Optional(CONF_TOKEN, default=""): str})
+        schema = vol.Schema({vol.Required(CONF_URL, default="http://127.0.0.1:8099"): str, vol.Optional(CONF_TOKEN, default=""): str})
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
