@@ -32,13 +32,23 @@ void BRMeshProxy::setup() {
   this->controller_address_.sin_port = htons(this->controller_port_);
   this->controller_address_.sin_addr.s_addr = inet_addr(this->controller_host_.c_str());
 
-  NimBLEDevice::init("");
-  this->scan_ = NimBLEDevice::getScan();
-  this->scan_->setScanCallbacks(this, true);
-  this->scan_->setActiveScan(true);
-  this->scan_->setInterval(45);
-  this->scan_->setWindow(15);
-  this->advertising_ = NimBLEDevice::getAdvertising();
+  if (!BLE.begin("")) {
+    ESP_LOGE(TAG, "Could not initialize BLE");
+    this->mark_failed();
+    return;
+  }
+  this->scan_ = BLE.getScan();
+  this->scan_.onResult([this](const BLEAdvertisedDevice &device) {
+    size_t data_length = 0;
+    const uint8_t *data = device.getManufacturerData(&data_length);
+    if (data != nullptr && data_length != 0) {
+      this->forward_advertisement_(std::string(reinterpret_cast<const char *>(data), data_length),
+                                   device.getRSSI());
+    }
+  });
+  this->scan_.setActiveScan(true);
+  this->scan_.setInterval(45);
+  this->scan_.setWindow(15);
   ESP_LOGI(TAG, "Ready; controller %s:%u, listen UDP %u", this->controller_host_.c_str(),
            this->controller_port_, this->listen_port_);
 }
@@ -46,12 +56,12 @@ void BRMeshProxy::setup() {
 void BRMeshProxy::loop() {
   this->receive_commands_();
   if (this->advertising_frame_ && millis() >= this->advertise_until_) {
-    this->advertising_->stop();
+    this->advertising_.stop();
     this->advertising_frame_ = false;
     this->restart_scan_();
   }
-  if (!this->advertising_frame_ && !this->scan_->isScanning()) {
-    this->scan_->start(1, false);
+  if (!this->advertising_frame_ && !this->scan_.isScanning()) {
+    this->scan_.start(0, false);
   }
 }
 
@@ -67,19 +77,13 @@ void BRMeshProxy::receive_commands_() {
 }
 
 void BRMeshProxy::advertise_(const uint8_t *frame) {
-  if (this->scan_->isScanning()) this->scan_->stop();
-  NimBLEAdvertisementData data;
-  std::string manufacturer("\xf0\xff", 2);
-  manufacturer.append(reinterpret_cast<const char *>(frame), 24);
-  data.setManufacturerData(manufacturer);
-  this->advertising_->setAdvertisementData(data);
-  this->advertising_->start();
+  if (this->scan_.isScanning()) this->scan_.stop();
+  BLEAdvertisementData data;
+  data.setManufacturerData(0xfff0, frame, 24);
+  this->advertising_.setAdvertisementData(data);
+  this->advertising_.start();
   this->advertise_until_ = millis() + this->advertise_milliseconds_;
   this->advertising_frame_ = true;
-}
-
-void BRMeshProxy::onResult(const NimBLEAdvertisedDevice *device) {
-  this->forward_advertisement_(device->getManufacturerData(), device->getRSSI());
 }
 
 void BRMeshProxy::forward_advertisement_(const std::string &manufacturer_data, int rssi) {
@@ -102,7 +106,7 @@ void BRMeshProxy::forward_advertisement_(const std::string &manufacturer_data, i
 }
 
 void BRMeshProxy::restart_scan_() {
-  if (!this->scan_->isScanning()) this->scan_->start(1, false);
+  if (!this->scan_.isScanning()) this->scan_.start(0, false);
 }
 
 }  // namespace brmesh_proxy
