@@ -3,15 +3,19 @@ from __future__ import annotations
 from datetime import timedelta
 import aiohttp
 import logging
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import CONF_TOKEN
 
 
 class BRMeshCoordinator(DataUpdateCoordinator):
-    def __init__(self, hass, url: str, token: str):
+    def __init__(self, hass, url: str, token: str, entry_id: str):
+        self.hass = hass
         self.url = url.rstrip("/")
         self.token = token
+        self.entry_id = entry_id
         self.session = aiohttp.ClientSession()
         self._dynamic_adders = {}
         self._live_entities = {}
@@ -69,6 +73,17 @@ class BRMeshCoordinator(DataUpdateCoordinator):
         for entity in list(self._live_entities.pop(uid, set())):
             if entity.hass is not None:
                 await entity.async_remove(force_remove=True)
+        entity_registry = er.async_get(self.hass)
+        for entity_entry in list(entity_registry.entities.values()):
+            if entity_entry.config_entry_id == self.entry_id and entity_entry.unique_id in {
+                f"brmesh_{uid}", f"brmesh_remove_{uid}"
+            }:
+                entity_registry.async_remove(entity_entry.entity_id)
+        device_registry = dr.async_get(self.hass)
+        device = next((item for item in device_registry.devices.values()
+                       if ("brmesh", uid) in item.identifiers), None)
+        if device is not None:
+            device_registry.async_remove_device(device.id)
 
     async def async_close(self):
         await self.session.close()

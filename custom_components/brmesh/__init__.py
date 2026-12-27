@@ -7,7 +7,7 @@ from .coordinator import BRMeshCoordinator
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    coordinator = BRMeshCoordinator(hass, entry.data[CONF_URL], entry.data.get(CONF_TOKEN, ""))
+    coordinator = BRMeshCoordinator(hass, entry.data[CONF_URL], entry.data.get(CONF_TOKEN, ""), entry.entry_id)
     try:
         await coordinator.async_config_entry_first_refresh()
     except Exception as error:

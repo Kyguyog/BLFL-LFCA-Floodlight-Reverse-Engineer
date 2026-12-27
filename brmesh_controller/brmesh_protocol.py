@@ -289,10 +289,20 @@ class LightCommandState:
     blue: int = 255
     brightness: float = 100
     mode: str = "rgb"
+    is_on: bool = False
 
     def command_from_json(self, payload: dict) -> bytes:
         if str(payload.get("state", "ON")).upper() == "OFF":
+            self.is_on = False
             return command_power(False)
+
+        self.is_on = True
+
+        # A plain power-on must use the lamp's short power command.  Sending
+        # an RGB/white data frame here changes the mode on some BLFL-LFCA
+        # firmware and is ignored by others.
+        if not any(key in payload for key in ("brightness", "color", "white")):
+            return command_power(True, self.brightness)
 
         if "brightness" in payload:
             raw_brightness = max(0, min(255, int(payload["brightness"])))

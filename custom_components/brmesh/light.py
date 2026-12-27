@@ -20,6 +20,7 @@ class BRMeshLight(CoordinatorEntity, LightEntity):
         self._attr_unique_id = f"brmesh_{uid}"
         self._is_on = False
         self._attr_brightness = 255
+        self._attr_color_mode = ColorMode.WHITE
 
     @property
     def name(self):
@@ -34,9 +35,13 @@ class BRMeshLight(CoordinatorEntity, LightEntity):
         self._is_on = True
         if "brightness" in kwargs:
             self._attr_brightness = kwargs["brightness"]
-            payload["brightness"] = kwargs["brightness"]
+            if self._attr_color_mode == ColorMode.WHITE:
+                payload["white"] = kwargs["brightness"]
+            else:
+                payload["brightness"] = kwargs["brightness"]
         if "rgb_color" in kwargs:
             r, g, b = kwargs["rgb_color"]; payload["color"] = {"r": r, "g": g, "b": b}
+            self._attr_color_mode = ColorMode.RGB
         await self.coordinator.command(self.uid, payload)
 
     async def async_turn_off(self, **kwargs):
@@ -50,6 +55,18 @@ class BRMeshLight(CoordinatorEntity, LightEntity):
     @property
     def available(self):
         return self.coordinator.light(self.uid) is not None and super().available
+
+    def _handle_coordinator_update(self) -> None:
+        item = self.coordinator.light(self.uid)
+        if item is not None:
+            self._is_on = item.get("state") == "on"
+            if item.get("brightness") is not None:
+                self._attr_brightness = item["brightness"]
+            if item.get("color_mode") == "rgb":
+                self._attr_color_mode = ColorMode.RGB
+            elif item.get("color_mode") == "white":
+                self._attr_color_mode = ColorMode.WHITE
+        super()._handle_coordinator_update()
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

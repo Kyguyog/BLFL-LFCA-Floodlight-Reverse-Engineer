@@ -54,6 +54,13 @@ class HciAdvertiserTests(unittest.TestCase):
 
 
 class LightCommandStateTests(unittest.TestCase):
+    def test_plain_power_on_uses_short_power_command(self):
+        state = LightCommandState()
+        self.assertEqual(state.command_from_json({"state": "ON"}), bytes((0xFF,)))
+        self.assertTrue(state.is_on)
+        state.command_from_json({"state": "OFF"})
+        self.assertFalse(state.is_on)
+
     def test_brightness_reuses_last_color(self):
         state = LightCommandState()
         state.command_from_json(
@@ -67,11 +74,11 @@ class LightCommandStateTests(unittest.TestCase):
 
     def test_power_cycle_preserves_color_and_brightness(self):
         state = LightCommandState()
-        expected = state.command_from_json(
+        state.command_from_json(
             {"state": "ON", "brightness": 64, "color": {"r": 0, "g": 0, "b": 255}}
         )
         self.assertEqual(state.command_from_json({"state": "OFF"}), b"\0")
-        self.assertEqual(state.command_from_json({"state": "ON"}), expected)
+        self.assertEqual(state.command_from_json({"state": "ON"}), bytes((0xA0,)))
 
     def test_fixed_rgbw_white_payload_and_brightness(self):
         state = LightCommandState()
@@ -88,9 +95,9 @@ class LightCommandStateTests(unittest.TestCase):
 
     def test_white_power_cycle_preserves_brightness(self):
         state = LightCommandState()
-        white = state.command_from_json({"state": "ON", "white": 64})
+        state.command_from_json({"state": "ON", "white": 64})
         self.assertEqual(state.command_from_json({"state": "OFF"}), b"\0")
-        self.assertEqual(state.command_from_json({"state": "ON"}), white)
+        self.assertEqual(state.command_from_json({"state": "ON"}), bytes((0xA0,)))
 
     def test_switch_from_white_back_to_rgb(self):
         state = LightCommandState()

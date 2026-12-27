@@ -90,6 +90,7 @@ class Bridge:
         self.bound_uids: set[str] = set()
         self.last_bind: dict[str, float] = {}
         self.unknown_devices: set[str] = set()
+        self.ignored_devices: set[str] = set()
         self.lights = self.load_lights()
 
         self.advertiser = HciAdvertiser(self.duration, self.adapter)
@@ -106,13 +107,18 @@ class Bridge:
         try:
             return parse_key(key_path.read_text().strip())
         except FileNotFoundError:
-            key = secrets.token_bytes(4)
+            legacy = os.environ.get("BRMESH_LEGACY_MESH_KEY", "")
+            if legacy:
+                key = parse_key(legacy)
+                LOG.info("Migrating the existing configured mesh key to persistent storage")
+            else:
+                key = secrets.token_bytes(4)
+                LOG.info("Generated and persisted a new random BRMesh mesh key")
             key_path.parent.mkdir(parents=True, exist_ok=True)
             temporary = key_path.with_suffix(".tmp")
             temporary.write_text(key.hex())
             os.chmod(temporary, 0o600)
             os.replace(temporary, key_path)
-            LOG.info("Generated and persisted a new random BRMesh mesh key")
             return key
         except (OSError, ValueError) as error:
             raise RuntimeError(f"could not load mesh key from {key_path}: {error}") from error
@@ -153,7 +159,10 @@ class Bridge:
 
     def light_json(self, light: ManagedLight) -> dict:
         return {"uid": light.uid, "name": light.name, "address": light.address,
-                "device_type": light.device_type, "paired": bool(light.device_id and light.device_key)}
+                "device_type": light.device_type, "paired": bool(light.device_id and light.device_key),
+                "state": "on" if light.state.is_on else "off",
+                "brightness": round(light.state.brightness * 255 / 100),
+                "color_mode": light.state.mode}
 
     def publish_light(self, light: ManagedLight) -> None:
         """Compatibility hook for discovery code; native HA polls status."""
@@ -184,6 +193,7 @@ class Bridge:
                 try: payload = json.loads(self.rfile.read(length) or b"{}")
                 except (ValueError, TypeError): return self.reply(400, {"error": "invalid JSON"})
                 if self.path == "/api/scan":
+                    bridge.ignored_devices.clear()
                     bridge.start_scan(source="Home Assistant"); return self.reply(202, {"ok": True})
                 prefix = "/api/light/"
                 if not self.path.startswith(prefix) or not self.path.endswith("/command"):
@@ -205,6 +215,7 @@ class Bridge:
                     bridge.lights = [light for light in bridge.lights if light.uid != uid]
                     removed = len(bridge.lights) != original
                     if removed:
+                        bridge.ignored_devices.add(uid)
                         bridge.pending_binds = {address: value for address, value in bridge.pending_binds.items() if value != uid}
                         bridge.bound_uids.discard(uid)
                         bridge.save_lights()
@@ -288,6 +299,8 @@ class Bridge:
         if discovery is None:
             return
         did = discovery.device_id.hex()
+        if did in self.ignored_devices:
+            return
         if not is_light_type(discovery.device_type):
             if did not in self.unknown_devices:
                 self.unknown_devices.add(did)
