@@ -513,7 +513,11 @@ class HciAdvertiser:
                 socket.SOCK_RAW | getattr(socket, "SOCK_CLOEXEC", 0),
                 socket.BTPROTO_HCI,
             )
-            radio.bind((self.adapter, self.HCI_CHANNEL_RAW))
+            # Python's AF_BLUETOOTH HCI socket address is `(dev_id,)` on
+            # Linux. The channel is selected by the socket protocol; passing
+            # a second tuple element raises `bind(): wrong format` on modern
+            # Python (including HAOS/base images using Python 3.13).
+            radio.bind((self.adapter,))
             radio.settimeout(3)
             return radio
         except OSError as error:

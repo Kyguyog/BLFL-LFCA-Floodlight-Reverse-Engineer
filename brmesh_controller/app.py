@@ -24,6 +24,7 @@ from brmesh_protocol import (
     BluezAdvertiser,
     BluezScanner,
     BtmgmtAdvertiser,
+    HciAdvertiser,
     FastConBuilder,
     LightCommandState,
     is_light_type,
@@ -33,7 +34,7 @@ from brmesh_protocol import (
 )
 
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 LOG = logging.getLogger("brmesh-controller")
 
@@ -72,14 +73,10 @@ class ManagedLight:
 
 class Bridge:
     def __init__(self) -> None:
-        self.key = parse_key(env("BRMESH_KEY"))
+        self.store_path = Path(env("BRMESH_STORE_PATH", "/data/devices.json"))
+        self.key = self.load_mesh_key()
         self.adapter = int(env("BRMESH_ADAPTER_INDEX", "0"))
         self.duration = float(env("BRMESH_ADVERTISE_SECONDS", "1.0"))
-        self.radio_backend = env("BRMESH_RADIO_BACKEND", "btmgmt")
-        self.auto_pair = env_bool("BRMESH_AUTO_PAIR", True)
-        self.keep_manual_light = env_bool("BRMESH_KEEP_MANUAL_LIGHT", True)
-        self.manual_address = int(env("BRMESH_ADDRESS"))
-        self.store_path = Path(env("BRMESH_STORE_PATH", "/data/devices.json"))
         self.api_token = env("BRMESH_API_TOKEN", "")
         self.api_port = int(env("BRMESH_API_PORT", "8099"))
         self.lock = threading.RLock()
@@ -88,18 +85,14 @@ class Bridge:
         self.jobs: queue.Queue[tuple] = queue.Queue(maxsize=32)
         self.command_condition = threading.Condition()
         self.pending_commands: dict[int, bytes] = {}
+        self.scan_lock = threading.Lock()
         self.pending_binds: dict[int, str] = {}
         self.bound_uids: set[str] = set()
         self.last_bind: dict[str, float] = {}
         self.unknown_devices: set[str] = set()
         self.lights = self.load_lights()
 
-        if self.radio_backend == "bluez":
-            self.advertiser = BluezAdvertiser(self.duration, self.adapter)
-        elif self.radio_backend == "btmgmt":
-            self.advertiser = BtmgmtAdvertiser(self.duration, self.adapter)
-        else:
-            raise RuntimeError(f"unknown radio backend {self.radio_backend!r}")
+        self.advertiser = HciAdvertiser(self.duration, self.adapter)
 
         self.scanner = BluezScanner(
             self.adapter, self.handle_advertisement, self.scanner_ready.set
@@ -107,6 +100,22 @@ class Bridge:
         self.httpd = http.server.ThreadingHTTPServer(
             ("0.0.0.0", self.api_port), self._api_handler()
         )
+
+    def load_mesh_key(self) -> bytes:
+        key_path = self.store_path.with_name("mesh_key")
+        try:
+            return parse_key(key_path.read_text().strip())
+        except FileNotFoundError:
+            key = secrets.token_bytes(4)
+            key_path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = key_path.with_suffix(".tmp")
+            temporary.write_text(key.hex())
+            os.chmod(temporary, 0o600)
+            os.replace(temporary, key_path)
+            LOG.info("Generated and persisted a new random BRMesh mesh key")
+            return key
+        except (OSError, ValueError) as error:
+            raise RuntimeError(f"could not load mesh key from {key_path}: {error}") from error
 
     def load_lights(self) -> list[ManagedLight]:
         lights: list[ManagedLight] = []
@@ -128,23 +137,6 @@ class Bridge:
         except (OSError, ValueError, KeyError, TypeError) as error:
             LOG.error("Could not load %s: %s", self.store_path, error)
 
-        manual_uid = f"light_{self.manual_address}"
-        if not self.keep_manual_light:
-            filtered = [light for light in lights if light.uid != manual_uid]
-            if len(filtered) != len(lights):
-                LOG.info("Removed manually configured light at address %d", self.manual_address)
-                lights = filtered
-                self.save_lights(lights)
-
-        if not lights and self.keep_manual_light:
-            lights.append(
-                ManagedLight(
-                    uid=manual_uid,
-                    name=env("BRMESH_DEVICE_NAME"),
-                    address=self.manual_address,
-                )
-            )
-            self.save_lights(lights)
         return lights
 
     def save_lights(self, lights: list[ManagedLight] | None = None) -> None:
@@ -212,14 +204,29 @@ class Bridge:
             return
         try:
             self.jobs.put_nowait(job)
+            with self.command_condition:
+                self.command_condition.notify()
         except queue.Full:
             LOG.error("Bluetooth command queue is full; dropping %s", job[0])
 
     def start_scan(self, source: str) -> None:
         if not self.scanner_ready.wait(timeout=5):
             LOG.warning("BLE receiver is not ready; transmitting scan anyway")
+        if not self.scan_lock.acquire(blocking=False):
+            LOG.info("A pairing scan is already running")
+            return
         LOG.info("Scanning for FastCon lights in pairing mode (%s)", source)
-        self.enqueue(("scan",))
+        def burst() -> None:
+            try:
+                # A light only advertises its discovery record briefly after
+                # power-on. Repeat the scan for several seconds so a physical
+                # power switch does not have to be synchronized to one packet.
+                for _ in range(8):
+                    self.enqueue(("scan",))
+                    time.sleep(max(0.25, self.duration / 2))
+            finally:
+                self.scan_lock.release()
+        threading.Thread(target=burst, name="pairing-scan", daemon=True).start()
 
     def next_address(self, preferred: int) -> int | None:
         used = {light.address for light in self.lights}
@@ -319,7 +326,7 @@ class Bridge:
                 self.save_lights()
                 self.publish_light(light)
 
-            if self.auto_pair and light.uid not in self.bound_uids:
+            if light.uid not in self.bound_uids:
                 if self.queue_bind(light):
                     LOG.info("Pairing %s to mesh address %d", light.name, light.address)
             else:
@@ -335,10 +342,13 @@ class Bridge:
                 job = self.jobs.get_nowait()
             except queue.Empty:
                 with self.command_condition:
-                    while not self.pending_commands:
+                    while not self.pending_commands and self.jobs.empty():
                         self.command_condition.wait()
-                    address, command = self.pending_commands.popitem()
-                job = ("light", address, command)
+                    if self.pending_commands and self.jobs.empty():
+                        address, command = self.pending_commands.popitem()
+                        job = ("light", address, command)
+                    else:
+                        job = self.jobs.get_nowait()
             try:
                 if job[0] == "scan":
                     frame = self.builder.scan()
@@ -385,7 +395,6 @@ class Bridge:
         ).start()
         LOG.info("Loaded %d light(s); native API listening on port %d", len(self.lights), self.api_port)
         threading.Thread(target=self.httpd.serve_forever, name="native-api", daemon=True).start()
-        threading.Thread(target=self.start_scan, kwargs={"source": "startup"}, name="startup-scan", daemon=True).start()
         while True:
             time.sleep(3600)
 

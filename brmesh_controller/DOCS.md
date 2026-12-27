@@ -21,22 +21,9 @@ BRMesh control advertisements for this app.
 
 ## Configuration
 
-- `mesh_key`: Eight hexadecimal digits from BRmesh. This is displayed as a
-  password and is not built into the image.
-- `address`: The numeric BRmesh mesh address, from 1 to 4095.
-- `device_name`: The name shown in Home Assistant.
 - `adapter_index`: Linux Bluetooth adapter number; `0` means `hci0`.
-- `radio_backend`: `bluez` uses HA OS's host Bluetooth service and is the
-  restricted fallback. `btmgmt` is the default and the only backend known to
-  produce the exact non-connectable packet accepted by this floodlight. If the
-  adapter does not complete extended management commands, `btmgmt` automatically
-  switches to a raw legacy HCI transmitter at the controller-compatible 100 ms
-  interval.
-- `keep_manual_light`: Keep the compatibility entity created from `address` and
-  `device_name`. Turn this off to remove it and use only automatically paired
-  lights. The address and name fields remain visible but are ignored.
-- `auto_pair`: When enabled, a discovered light is assigned an unused mesh
-  address and bound to the configured mesh key automatically.
+- The controller always uses the raw legacy HCI transmitter for compatible
+  FastCon packets. Protection mode must be disabled.
 - `advertise_seconds`: How long each command is repeated. `1.0` is the proven
   reliable value; lower values respond faster but may be less reliable.
 - `api_port`: Local HTTP port used by the native integration.
@@ -47,17 +34,19 @@ appear under the **BRMesh Floodlights** integration.
 
 ## Discovering and pairing lights
 
-The app scans once whenever it starts and creates a **Scan for lights** button
-under the BRMesh Controller device. A light only answers during its short
+The app generates a random mesh key on first start and stores it in
+`/data/mesh_key`; it reuses that key after restarts. The app does not scan at
+startup. Use the **Scan for lights** button under the BRMesh Controller device
+when you are ready to pair. A light only answers during its short
 power-on pairing window:
 
-1. Switch the light off at the wall for at least five seconds.
-2. Switch it on again.
-3. Press **Scan for lights** in Home Assistant.
+1. Switch the light off at the wall.
+2. Press **Scan for lights** in Home Assistant.
+3. Switch the light on during the scan burst.
 
-With `auto_pair` enabled, the app saves the device ID, device type, device key,
-and assigned mesh address under `/data/devices.json`, sends the FastCon bind
-command, and publishes the new light entity. A heartbeat from the assigned
+The app saves the device ID, device type, device key, and assigned mesh address
+under `/data/devices.json`, sends the FastCon bind command, and publishes the
+new light entity. A heartbeat from the assigned
 address is logged as pairing confirmation. The saved list survives app updates
 and restarts.
 

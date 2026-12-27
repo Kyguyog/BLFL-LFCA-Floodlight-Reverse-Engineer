@@ -19,10 +19,9 @@ sudo python3 brmesh.py --key b2fd16aa --id 3 white --warm 255 --cold 0
 sudo python3 brmesh.py --key b2fd16aa --id 3 off
 ```
 
-The default `btmgmt` backend preserves the required flags-first byte order and
-uses the experimentally confirmed 20-30 ms advertising interval. It needs
-administrator access. The unprivileged D-Bus backend remains available for
-patched BlueZ installations with `--backend bluez`.
+The controller uses the raw HCI transmitter to preserve the required
+flags-first byte order and experimentally confirmed advertising interval. It
+needs administrator access.
 
 ```bash
 sudo python3 brmesh.py --key b2fd16aa --id 3 color ff8000 --brightness 60
@@ -45,8 +44,8 @@ and proven to run with the phone/controller absent.
 App (formerly called an add-on). The companion `custom_components/brmesh`
 integration creates native Home Assistant light entities and a **Scan for
 lights** button over the add-on's local HTTP API. The app transmits through the
-Home Assistant machine's local Bluetooth adapter, scans at startup, and can
-automatically bind lights found in their power-on pairing window. See
+Home Assistant machine's local Bluetooth adapter and automatically binds lights
+found during an explicit pairing scan. See
 [`brmesh_controller/DOCS.md`](brmesh_controller/DOCS.md) for setup and options.
 
 After this repository is pushed to GitHub, add its URL to the Home Assistant
