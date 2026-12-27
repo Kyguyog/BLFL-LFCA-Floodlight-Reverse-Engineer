@@ -1,7 +1,8 @@
 #pragma once
 
 #include <Arduino.h>
-#include <WiFiUdp.h>
+#include <lwip/inet.h>
+#include <lwip/sockets.h>
 #include <NimBLEDevice.h>
 #include "esphome/core/component.h"
 
@@ -28,7 +29,8 @@ class BRMeshProxy : public Component, public NimBLEScanCallbacks {
   void forward_advertisement_(const std::string &manufacturer_data, int rssi);
   void restart_scan_();
 
-  WiFiUDP udp_;
+  int udp_socket_{-1};
+  sockaddr_in controller_address_{};
   NimBLEScan *scan_{nullptr};
   NimBLEAdvertising *advertising_{nullptr};
   std::string controller_host_;

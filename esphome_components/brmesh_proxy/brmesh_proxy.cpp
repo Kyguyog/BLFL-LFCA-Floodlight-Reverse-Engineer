@@ -1,5 +1,8 @@
 #include "brmesh_proxy.h"
 
+#include <fcntl.h>
+#include <cstring>
+
 namespace esphome {
 namespace brmesh_proxy {
 
@@ -7,11 +10,27 @@ static const char *const TAG = "brmesh_proxy";
 constexpr uint8_t BRMeshProxy::MAGIC[4];
 
 void BRMeshProxy::setup() {
-  if (!this->udp_.begin(this->listen_port_)) {
+  this->udp_socket_ = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+  if (this->udp_socket_ < 0) {
+    ESP_LOGE(TAG, "Could not create UDP socket");
+    this->mark_failed();
+    return;
+  }
+  int flags = fcntl(this->udp_socket_, F_GETFL, 0);
+  fcntl(this->udp_socket_, F_SETFL, flags | O_NONBLOCK);
+
+  sockaddr_in local_address{};
+  local_address.sin_family = AF_INET;
+  local_address.sin_addr.s_addr = htonl(INADDR_ANY);
+  local_address.sin_port = htons(this->listen_port_);
+  if (bind(this->udp_socket_, reinterpret_cast<sockaddr *>(&local_address), sizeof(local_address)) < 0) {
     ESP_LOGE(TAG, "Could not listen on UDP port %u", this->listen_port_);
     this->mark_failed();
     return;
   }
+  this->controller_address_.sin_family = AF_INET;
+  this->controller_address_.sin_port = htons(this->controller_port_);
+  this->controller_address_.sin_addr.s_addr = inet_addr(this->controller_host_.c_str());
 
   NimBLEDevice::init("");
   this->scan_ = NimBLEDevice::getScan();
@@ -37,10 +56,12 @@ void BRMeshProxy::loop() {
 }
 
 void BRMeshProxy::receive_commands_() {
-  int packet_size = this->udp_.parsePacket();
+  uint8_t packet[64];
+  sockaddr_storage source{};
+  socklen_t source_length = sizeof(source);
+  int packet_size = recvfrom(this->udp_socket_, packet, sizeof(packet), 0,
+                             reinterpret_cast<sockaddr *>(&source), &source_length);
   if (packet_size != 28) return;
-  uint8_t packet[28];
-  if (this->udp_.read(packet, sizeof(packet)) != sizeof(packet)) return;
   if (memcmp(packet, MAGIC, 4) != 0) return;
   this->advertise_(packet + 4);
 }
@@ -75,9 +96,9 @@ void BRMeshProxy::forward_advertisement_(const std::string &manufacturer_data, i
   packet[4] = 'A';
   packet[5] = static_cast<uint8_t>(constrain(rssi, -127, 0));
   memcpy(packet + 6, payload, 24);
-  this->udp_.beginPacket(this->controller_host_.c_str(), this->controller_port_);
-  this->udp_.write(packet, sizeof(packet));
-  this->udp_.endPacket();
+  sendto(this->udp_socket_, packet, sizeof(packet), 0,
+         reinterpret_cast<const sockaddr *>(&this->controller_address_),
+         sizeof(this->controller_address_));
 }
 
 void BRMeshProxy::restart_scan_() {
