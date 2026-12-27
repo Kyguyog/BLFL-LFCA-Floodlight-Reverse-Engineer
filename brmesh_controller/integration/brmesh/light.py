@@ -11,7 +11,9 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class BRMeshLight(CoordinatorEntity, LightEntity):
-    _attr_has_entity_name = True
+    # The controller supplies the complete display name (for example
+    # "Light 0679"). Do not let HA prepend the device/UID to it.
+    _attr_has_entity_name = False
     _attr_supported_color_modes = {ColorMode.RGB, ColorMode.WHITE}
 
     def __init__(self, coordinator, uid):
@@ -33,11 +35,15 @@ class BRMeshLight(CoordinatorEntity, LightEntity):
     async def async_turn_on(self, **kwargs):
         payload = {"state": "ON"}
         self._is_on = True
+        if "white" in kwargs:
+            self._attr_brightness = kwargs["white"]
+            self._attr_color_mode = ColorMode.WHITE
+            payload["white"] = kwargs["white"]
         if "brightness" in kwargs:
             self._attr_brightness = kwargs["brightness"]
-            if self._attr_color_mode == ColorMode.WHITE:
+            if self._attr_color_mode == ColorMode.WHITE and "white" not in kwargs:
                 payload["white"] = kwargs["brightness"]
-            else:
+            elif "white" not in kwargs:
                 payload["brightness"] = kwargs["brightness"]
         if "rgb_color" in kwargs:
             r, g, b = kwargs["rgb_color"]; payload["color"] = {"r": r, "g": g, "b": b}
