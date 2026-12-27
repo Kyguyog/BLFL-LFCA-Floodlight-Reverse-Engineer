@@ -7,6 +7,7 @@ from .const import DOMAIN
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([BRMeshLight(coordinator, item["uid"]) for item in coordinator.data.get("lights", [])])
+    coordinator.register_dynamic_entities("light", async_add_entities, lambda uid: BRMeshLight(coordinator, uid))
 
 
 class BRMeshLight(CoordinatorEntity, LightEntity):
@@ -45,3 +46,7 @@ class BRMeshLight(CoordinatorEntity, LightEntity):
     @property
     def is_on(self):
         return self._is_on
+
+    @property
+    def available(self):
+        return self.coordinator.light(self.uid) is not None and super().available

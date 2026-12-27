@@ -4,7 +4,11 @@ from .const import DOMAIN
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities([BRMeshScanButton(hass.data[DOMAIN][entry.entry_id])])
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    entities = [BRMeshScanButton(coordinator)]
+    entities.extend(BRMeshRemoveButton(coordinator, item["uid"]) for item in coordinator.data.get("lights", []))
+    async_add_entities(entities)
+    coordinator.register_dynamic_entities("remove_button", async_add_entities, lambda uid: BRMeshRemoveButton(coordinator, uid))
 
 
 class BRMeshScanButton(CoordinatorEntity, ButtonEntity):
@@ -14,3 +18,26 @@ class BRMeshScanButton(CoordinatorEntity, ButtonEntity):
 
     async def async_press(self):
         await self.coordinator.scan()
+
+
+class BRMeshRemoveButton(CoordinatorEntity, ButtonEntity):
+    _attr_icon = "mdi:delete-outline"
+
+    def __init__(self, coordinator, uid):
+        super().__init__(coordinator)
+        self.uid = uid
+        self._attr_unique_id = f"brmesh_remove_{uid}"
+
+    @property
+    def name(self):
+        light = self.coordinator.light(self.uid)
+        return f"Remove {light['name']}" if light else f"Remove {self.uid}"
+
+    @property
+    def device_info(self):
+        light = self.coordinator.light(self.uid)
+        return {"identifiers": {(DOMAIN, self.uid)}, "name": light["name"] if light else self.uid,
+                "manufacturer": "BroadLink FastCon / BRMesh"}
+
+    async def async_press(self):
+        await self.coordinator.remove_light(self.uid)

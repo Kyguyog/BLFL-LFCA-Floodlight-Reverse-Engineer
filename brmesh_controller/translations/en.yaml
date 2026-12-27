@@ -4,4 +4,4 @@ configuration:
     description: Use 0 for hci0, 1 for hci1, and so on
   advertise_seconds:
     name: Advertisement duration
-    description: Seconds to repeat each command; 1.0 is the proven value
+    description: Seconds to repeat each command; 0.2 is the default

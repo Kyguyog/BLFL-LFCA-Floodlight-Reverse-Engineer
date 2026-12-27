@@ -24,8 +24,8 @@ BRMesh control advertisements for this app.
 - `adapter_index`: Linux Bluetooth adapter number; `0` means `hci0`.
 - The controller always uses the raw legacy HCI transmitter for compatible
   FastCon packets. Protection mode must be disabled.
-- `advertise_seconds`: How long each command is repeated. `1.0` is the proven
-  reliable value; lower values respond faster but may be less reliable.
+- `advertise_seconds`: How long each command is repeated. The default is `0.2`
+  seconds; increase it if a particular light needs a longer transmission.
 - `api_port`: Local HTTP port used by the native integration.
 - `api_token`: Optional bearer token required by the native integration.
 

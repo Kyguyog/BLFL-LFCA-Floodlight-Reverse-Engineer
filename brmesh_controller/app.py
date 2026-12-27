@@ -34,7 +34,7 @@ from brmesh_protocol import (
 )
 
 
-VERSION = "0.8.0"
+VERSION = "0.8.1"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 LOG = logging.getLogger("brmesh-controller")
 
@@ -194,6 +194,21 @@ class Bridge:
                 try: command = light.state.command_from_json(payload)
                 except (KeyError, TypeError, ValueError) as error: return self.reply(400, {"error": str(error)})
                 bridge.enqueue(("light", light.address, command)); self.reply(202, {"ok": True})
+
+            def do_DELETE(self):
+                if not self.authorized(): return self.reply(401, {"error": "unauthorized"})
+                prefix = "/api/light/"
+                if not self.path.startswith(prefix): return self.reply(404, {"error": "not found"})
+                uid = self.path[len(prefix):]
+                with bridge.lock:
+                    original = len(bridge.lights)
+                    bridge.lights = [light for light in bridge.lights if light.uid != uid]
+                    removed = len(bridge.lights) != original
+                    if removed:
+                        bridge.pending_binds = {address: value for address, value in bridge.pending_binds.items() if value != uid}
+                        bridge.bound_uids.discard(uid)
+                        bridge.save_lights()
+                self.reply(200 if removed else 404, {"removed": removed})
         return Handler
 
     def enqueue(self, job: tuple) -> None:

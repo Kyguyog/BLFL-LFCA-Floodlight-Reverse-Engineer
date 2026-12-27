@@ -13,6 +13,7 @@ class BRMeshCoordinator(DataUpdateCoordinator):
         self.url = url.rstrip("/")
         self.token = token
         self.session = aiohttp.ClientSession()
+        self._dynamic_adders = {}
         super().__init__(hass, logging.getLogger(__name__), name="BRMesh", update_interval=timedelta(seconds=2))
 
     async def _async_update_data(self):
@@ -21,12 +22,23 @@ class BRMeshCoordinator(DataUpdateCoordinator):
             async with self.session.get(f"{self.url}/api/status", headers=headers, timeout=5) as response:
                 if response.status != 200:
                     raise UpdateFailed(f"BRMesh API returned HTTP {response.status}")
-                return await response.json()
+                data = await response.json()
+                current = {item["uid"] for item in data.get("lights", [])}
+                for kind, (known, adder, factory) in self._dynamic_adders.items():
+                    new_uids = current - known
+                    if new_uids:
+                        adder([factory(uid) for uid in new_uids])
+                        known.update(new_uids)
+                return data
         except (aiohttp.ClientError, TimeoutError) as error:
             raise UpdateFailed(f"Unable to reach BRMesh add-on: {error}") from error
 
     def light(self, uid):
         return next((item for item in (self.data or {}).get("lights", []) if item["uid"] == uid), None)
+
+    def register_dynamic_entities(self, kind, adder, factory):
+        known = {item["uid"] for item in (self.data or {}).get("lights", [])}
+        self._dynamic_adders[kind] = (known, adder, factory)
 
     async def command(self, uid, payload):
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
@@ -40,6 +52,13 @@ class BRMeshCoordinator(DataUpdateCoordinator):
         async with self.session.post(f"{self.url}/api/scan", headers=headers, timeout=5) as response:
             if response.status not in (200, 202):
                 raise UpdateFailed(f"BRMesh scan returned HTTP {response.status}")
+
+    async def remove_light(self, uid):
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+        async with self.session.delete(f"{self.url}/api/light/{uid}", headers=headers, timeout=5) as response:
+            if response.status != 200:
+                raise UpdateFailed(f"BRMesh removal returned HTTP {response.status}")
+        await self.async_request_refresh()
 
     async def async_close(self):
         await self.session.close()
