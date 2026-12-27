@@ -100,10 +100,11 @@ void BRMeshProxy::advertise_(const uint8_t *frame) {
   // advertisement in place.
   if (this->advertising_frame_) this->advertising_.stop();
   BLEAdvertisementData data;
-  // Match raw_advertisement(): AD Flags 0x02 (General Discoverable), followed
-  // by the 0xFFF0 manufacturer field and the 24-byte FastCon frame.
-  data.setFlags(BLEAdvFlag::GeneralDisc);
-  data.setManufacturerData(0xfff0, frame, 24);
+  // Feed NimBLE the exact 31-byte legacy payload used by the host raw-HCI
+  // advertiser: 02 01 02 1b ff f0 ff followed by the FastCon frame.
+  uint8_t raw_data[31] = {0x02, 0x01, 0x02, 0x1b, 0xff, 0xf0, 0xff};
+  memcpy(raw_data + 7, frame, 24);
+  data.addRaw(raw_data, sizeof(raw_data));
   this->advertising_.setAdvertisementData(data);
   this->advertising_.start();
   ESP_LOGI(TAG, "BLE advertisement started for %u ms", this->advertise_milliseconds_);
