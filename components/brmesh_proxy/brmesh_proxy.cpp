@@ -54,6 +54,8 @@ void BRMeshProxy::setup() {
   // FastCon frame in the primary advertisement and no scan response.
   this->advertising_.setType(BLEAdvType::NonConnectable);
   this->advertising_.setScanResponse(false);
+  // Match the raw host advertiser's 100 ms interval on all three channels.
+  this->advertising_.setInterval(100, 100);
   ESP_LOGI(TAG, "Ready; controller %s:%u, listen UDP %u", this->controller_host_.c_str(),
            this->controller_port_, this->listen_port_);
 }
