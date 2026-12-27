@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+- Add optional ESPHome-compatible Wi-Fi BLE proxy support.
+- Continue using the local HCI adapter by default; configured proxies receive
+  the same FastCon advertisements in parallel.
+- Forward discovery and heartbeat advertisements from proxies back to the app
+  so remote lights can be paired and controlled.
+
 ## 0.8.6
 
 - Fix rediscovery after deleting a light. The native integration now forgets

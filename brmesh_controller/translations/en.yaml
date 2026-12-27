@@ -5,3 +5,15 @@ configuration:
   advertise_seconds:
     name: Advertisement duration
     description: Seconds to repeat each command; 0.2 is the default
+  api_port:
+    name: API port
+    description: Local controller API port
+  api_token:
+    name: API token
+    description: Optional bearer token for the controller API
+  proxy_addresses:
+    name: BLE proxy addresses
+    description: Optional comma-separated ESPHome proxy addresses as HOST:PORT
+  proxy_listen_port:
+    name: BLE proxy listen port
+    description: UDP port used to receive advertisements from proxies

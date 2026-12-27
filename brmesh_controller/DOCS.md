@@ -30,6 +30,11 @@ BRMesh control advertisements for this app.
   seconds; increase it if a particular light needs a longer transmission.
 - `api_port`: Local HTTP port used by the native integration.
 - `api_token`: Optional bearer token required by the native integration.
+- `proxy_addresses`: Optional comma-separated `HOST:PORT` addresses of
+  ESPHome BRMesh proxies. The local HCI adapter remains enabled and is used by
+  default; configured proxies receive the same advertisements in parallel.
+- `proxy_listen_port`: UDP port on which the app receives BLE advertisements
+  forwarded by proxies (default `18181`).
 
 Save the options, start the app, and inspect its Log tab. The new light should
 appear under the **BRMesh Floodlights** integration.

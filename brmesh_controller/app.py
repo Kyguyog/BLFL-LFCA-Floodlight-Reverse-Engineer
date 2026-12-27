@@ -15,6 +15,7 @@ import http.server
 import queue
 import secrets
 import signal
+import socket
 import threading
 import time
 from dataclasses import dataclass, field
@@ -34,7 +35,8 @@ from brmesh_protocol import (
 )
 
 
-VERSION = "0.8.6"
+VERSION = "0.9.0"
+PROXY_MAGIC = b"BRM1"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 LOG = logging.getLogger("brmesh-controller")
 
@@ -71,6 +73,80 @@ class ManagedLight:
         }
 
 
+class RemoteProxyTransport:
+    """Send FastCon frames to optional Wi-Fi BLE proxies over UDP."""
+
+    def __init__(self, addresses: str, listen_port: int, callback) -> None:
+        self.targets: list[tuple[str, int]] = []
+        for value in addresses.split(","):
+            value = value.strip()
+            if not value:
+                continue
+            host, separator, port = value.rpartition(":")
+            if not separator or not host:
+                raise RuntimeError(f"proxy address must be HOST:PORT, got {value!r}")
+            self.targets.append((host, int(port)))
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.listen_port = listen_port
+        self.callback = callback
+        self.receiver: threading.Thread | None = None
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.targets)
+
+    def start(self) -> None:
+        if not self.enabled:
+            return
+        self.socket.bind(("0.0.0.0", self.listen_port))
+        self.receiver = threading.Thread(target=self.receive, name="proxy-receiver", daemon=True)
+        self.receiver.start()
+        LOG.info("Using %d remote BLE proxy/proxies; listening on UDP %d", len(self.targets), self.listen_port)
+
+    def send(self, frame: bytes) -> None:
+        packet = PROXY_MAGIC + frame
+        for target in self.targets:
+            self.socket.sendto(packet, target)
+
+    def receive(self) -> None:
+        while True:
+            try:
+                packet, _address = self.socket.recvfrom(512)
+                if len(packet) < 6 or not packet.startswith(PROXY_MAGIC + b"A"):
+                    continue
+                rssi = int.from_bytes(packet[5:6], "big", signed=True)
+                payload = packet[6:]
+                if len(payload) == 24:
+                    self.callback(payload, rssi)
+            except OSError:
+                return
+            except Exception:
+                LOG.exception("Remote BLE proxy packet failed")
+
+    def close(self) -> None:
+        self.socket.close()
+
+
+class MultiAdvertiser:
+    """Use the local HCI adapter and any configured remote proxies."""
+
+    def __init__(self, local, remote: RemoteProxyTransport) -> None:
+        self.local = local
+        self.remote = remote
+
+    def send(self, frame: bytes) -> None:
+        local_error = None
+        try:
+            self.local.send(frame)
+        except Exception as error:
+            local_error = error
+            LOG.warning("Local HCI transmission failed; trying remote proxy: %s", error)
+        if self.remote.enabled:
+            self.remote.send(frame)
+        elif local_error is not None:
+            raise local_error
+
+
 class Bridge:
     def __init__(self) -> None:
         self.store_path = Path(env("BRMESH_STORE_PATH", "/data/devices.json"))
@@ -79,6 +155,8 @@ class Bridge:
         self.duration = float(env("BRMESH_ADVERTISE_SECONDS", "1.0"))
         self.api_token = env("BRMESH_API_TOKEN", "")
         self.api_port = int(env("BRMESH_API_PORT", "8099"))
+        proxy_addresses = env("BRMESH_PROXY_ADDRESSES", "")
+        proxy_listen_port = int(env("BRMESH_PROXY_LISTEN_PORT", "18181"))
         self.lock = threading.RLock()
         self.scanner_ready = threading.Event()
         self.builder = FastConBuilder(secrets.randbelow(254) + 1)
@@ -93,7 +171,8 @@ class Bridge:
         self.ignored_devices: set[str] = set()
         self.lights = self.load_lights()
 
-        self.advertiser = HciAdvertiser(self.duration, self.adapter)
+        self.remote_proxy = RemoteProxyTransport(proxy_addresses, proxy_listen_port, self.handle_advertisement)
+        self.advertiser = MultiAdvertiser(HciAdvertiser(self.duration, self.adapter), self.remote_proxy)
 
         self.scanner = BluezScanner(
             self.adapter, self.handle_advertisement, self.scanner_ready.set
@@ -415,6 +494,7 @@ class Bridge:
             LOG.exception("Bluetooth discovery receiver failed")
 
     def run(self) -> None:
+        self.remote_proxy.start()
         threading.Thread(
             target=self.scanner_worker, name="bluetooth-scanner", daemon=True
         ).start()

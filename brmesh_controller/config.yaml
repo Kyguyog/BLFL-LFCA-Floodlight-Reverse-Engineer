@@ -1,5 +1,5 @@
 name: BRMesh Floodlight Controller
-version: "0.8.6"
+version: "0.9.0"
 slug: brmesh_controller
 description: Control BLFL-LFCA/FastCon floodlights through a native Home Assistant integration
 url: https://github.com/Kyguyog/BLFL-LFCA-Floodlight-Reverse-Engineer/tree/main/brmesh_controller
@@ -28,8 +28,12 @@ options:
   advertise_seconds: 0.2
   api_port: 8099
   api_token: ""
+  proxy_addresses: ""
+  proxy_listen_port: 18181
 schema:
   adapter_index: int(0,255)
   advertise_seconds: float
   api_port: int(1024,65535)
   api_token: password
+  proxy_addresses: str
+  proxy_listen_port: int(1024,65535)

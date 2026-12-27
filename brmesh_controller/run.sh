@@ -10,6 +10,8 @@ if bashio::config.has_value 'mesh_key'; then
 fi
 export BRMESH_API_PORT="$(bashio::config 'api_port')"
 export BRMESH_API_TOKEN="$(bashio::config 'api_token')"
+export BRMESH_PROXY_ADDRESSES="$(bashio::config 'proxy_addresses')"
+export BRMESH_PROXY_LISTEN_PORT="$(bashio::config 'proxy_listen_port')"
 
 # Install the bundled native integration. HACS is not required. The app owns
 # this domain directory so stale files from an older bundled version cannot
