@@ -25,6 +25,7 @@ class BRMeshProxy : public Component {
 
   void receive_commands_();
   void advertise_(const uint8_t *frame);
+  void start_advertising_(const uint8_t *frame);
   void forward_advertisement_(const std::string &manufacturer_data, int rssi);
   void restart_scan_();
 
@@ -37,7 +38,12 @@ class BRMeshProxy : public Component {
   uint16_t listen_port_{18182};
   uint32_t advertise_milliseconds_{200};
   uint32_t advertise_until_{0};
+  uint32_t radio_ready_at_{0};
+  uint32_t scan_until_{0};
   bool advertising_frame_{false};
+  bool pending_frame_{false};
+  bool scan_after_advertise_{false};
+  uint8_t pending_frame_data_[24]{};
 };
 
 }  // namespace brmesh_proxy

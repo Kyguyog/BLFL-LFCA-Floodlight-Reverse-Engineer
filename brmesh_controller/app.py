@@ -103,8 +103,10 @@ class RemoteProxyTransport:
         self.receiver.start()
         LOG.info("Using %d remote BLE proxy/proxies; listening on UDP %d", len(self.targets), self.listen_port)
 
-    def send(self, frame: bytes) -> None:
-        packet = PROXY_MAGIC + frame
+    def send(self, frame: bytes, scan: bool = False) -> None:
+        # S marks an explicit HA pairing scan. Normal light commands retain
+        # the original 28-byte BRM1 + frame packet format.
+        packet = PROXY_MAGIC + (b"S" if scan else b"") + frame
         for target in self.targets:
             self.socket.sendto(packet, target)
 
@@ -134,7 +136,7 @@ class MultiAdvertiser:
         self.local = local
         self.remote = remote
 
-    def send(self, frame: bytes) -> None:
+    def send(self, frame: bytes, scan: bool = False) -> None:
         local_error = None
         try:
             self.local.send(frame)
@@ -142,7 +144,7 @@ class MultiAdvertiser:
             local_error = error
             LOG.warning("Local HCI transmission failed; trying remote proxy: %s", error)
         if self.remote.enabled:
-            self.remote.send(frame)
+            self.remote.send(frame, scan=scan)
         elif local_error is not None:
             raise local_error
 
@@ -468,7 +470,7 @@ class Bridge:
                     _, address, command = job
                     frame = self.builder.light(address, self.key, command)
                     description = f"light command to address {address}"
-                self.advertiser.send(frame)
+                self.advertiser.send(frame, scan=(job[0] == "scan"))
                 LOG.info("Sent %s", description)
                 if job[0] == "bind" and attempt == 0:
                     _, device_id, address, device_key, _ = job
