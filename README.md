@@ -54,4 +54,9 @@ App store as a custom repository. Install `custom_components/brmesh` into
 Home Assistant's `/config/custom_components/brmesh`, restart Home Assistant,
 and add the **BRMesh Floodlights** integration. Enter the add-on API URL
 (normally `http://<home-assistant-host>:8099`). No MQTT broker is required.
+
+The native integration can also be installed through HACS: add this repository
+as a custom **Integration** repository, install **BRMesh Floodlights**, restart
+Home Assistant, and add it from **Settings → Devices & services → Add
+Integration**. The Bluetooth controller app is still installed separately.
  
