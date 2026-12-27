@@ -11,6 +11,24 @@ enabled and is always used as the default path.
 Example:
 
 ```yaml
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: arduino
+    sdkconfig_options:
+      CONFIG_BT_ENABLED: y
+      CONFIG_BT_NIMBLE_ENABLED: y
+      CONFIG_BT_BLUEDROID_ENABLED: n
+      CONFIG_BT_CONTROLLER_ENABLED: y
+      CONFIG_BTDM_CTRL_MODE_BLE_ONLY: y
+      CONFIG_BTDM_CTRL_MODE_BR_EDR_ONLY: n
+      CONFIG_BTDM_CTRL_MODE_BTDM: n
+      CONFIG_BT_NIMBLE_ROLE_OBSERVER: y
+      CONFIG_BT_NIMBLE_ROLE_BROADCASTER: y
+
+# Do not add esp32_ble_tracker or bluetooth_proxy. The custom component owns
+# the BLE scanner and advertiser.
+
 external_components:
   - source:
       type: git

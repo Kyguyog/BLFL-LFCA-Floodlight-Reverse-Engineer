@@ -1,0 +1,1578 @@
+INFO ESPHome 2026.12.2
+INFO Reading configuration /config/esphome/ble-presence.yaml...
+INFO Updating https://github.com/Kyguyog/BLFL-LFCA-Floodlight-Reverse-Engineer@main
+INFO Components removed (ble_device_base, esp32_ble, esp32_ble_tracker), cleaning build files...
+INFO Generating C++ source...
+INFO Compiling app... Build path: /data/build/brmesh-proxy
+INFO Checking ESP-IDF 6.1.1 framework ...
+INFO Checking ESP-IDF 6.1.1 framework installation ...
+INFO Checking ESP-IDF 6.1.1 Python environment ...
+INFO Using cached ESP-IDF component list
+INFO Writing CMakeLists.txt with the built-in component list...
+INFO Serving IDF components from the local mirror at /data/cache/idf/component_mirror
+-- Found Git: /usr/bin/git (found version "2.47.3")
+-- Minimal build - OFF
+-- ccache will be used for faster recompilation
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building ESP-IDF components for target esp32c3
+NOTE: Dependencies lock doesn't exist, solving dependencies.
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-libhelix-mp3 for dependency "chmorgan/esp-libhelix-mp3", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/cbor for dependency "espressif/cbor", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-dsp for dependency "espressif/esp-dsp", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-modbus for dependency "espressif/esp-modbus", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-sr for dependency "espressif/esp-sr", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-zboss-lib for dependency "espressif/esp-zboss-lib", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-zigbee-lib for dependency "espressif/esp-zigbee-lib", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_diag_data_store for dependency "espressif/esp_diag_data_store", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_diagnostics for dependency "espressif/esp_diagnostics", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_hosted for dependency "espressif/esp_hosted", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_insights for dependency "espressif/esp_insights", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_modem for dependency "espressif/esp_modem", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_rainmaker for dependency "espressif/esp_rainmaker", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_rcp_update for dependency "espressif/esp_rcp_update", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_schedule for dependency "espressif/esp_schedule", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_secure_cert_mgr for dependency "espressif/esp_secure_cert_mgr", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_wifi_remote for dependency "espressif/esp_wifi_remote", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/json_generator for dependency "espressif/json_generator", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/json_parser for dependency "espressif/json_parser", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/lan867x for dependency "espressif/lan867x", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/network_provisioning for dependency "espressif/network_provisioning", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/qrcode for dependency "espressif/qrcode", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/rmaker_common for dependency "espressif/rmaker_common", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/littlefs for dependency "joltwallet/littlefs", specified in /data/build/brmesh-proxy/src/idf_component.yml
+....NOTE: Skipping optional dependency: espressif/esp-sr
+NOTE: Skipping optional dependency: espressif/esp_hosted
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espressif/lan867x
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-libhelix-mp3 for dependency "chmorgan/esp-libhelix-mp3" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-dsp for dependency "espressif/esp-dsp" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-modbus for dependency "espressif/esp-modbus" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-zigbee-lib for dependency "espressif/esp-zigbee-lib" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_insights for dependency "espressif/esp_insights" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_modem for dependency "espressif/esp_modem" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_rainmaker for dependency "espressif/esp_rainmaker" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Applying override for dependency "espressif/libsodium" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/qrcode for dependency "espressif/qrcode" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/littlefs for dependency "joltwallet/littlefs" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+.................................NOTE: Updating lock file at /data/build/brmesh-proxy/dependencies.lock
+NOTE: Processing 33 dependencies:
+NOTE: [1/33] chmorgan/esp-libhelix-mp3 (*) (/data/build/brmesh-proxy/component_stubs/esp-libhelix-mp3)
+NOTE: [2/33] esphome/libsodium (1.10021.12)
+NOTE: [3/33] esphome/noise-c (0.1.31)
+NOTE: [4/33] espressif/arduino-esp32 (4.0.0)
+NOTE: [5/33] espressif/cbor (*) (/data/build/brmesh-proxy/component_stubs/cbor)
+NOTE: [6/33] espressif/cjson (1.7.19~2)
+NOTE: [7/33] espressif/dm9051 (1.1.1)
+NOTE: [8/33] espressif/esp-dsp (*) (/data/build/brmesh-proxy/component_stubs/esp-dsp)
+NOTE: [9/33] espressif/esp-modbus (*) (/data/build/brmesh-proxy/component_stubs/esp-modbus)
+NOTE: [10/33] espressif/esp-sr (*) (/data/build/brmesh-proxy/component_stubs/esp-sr)
+NOTE: [11/33] espressif/esp-zboss-lib (*) (/data/build/brmesh-proxy/component_stubs/esp-zboss-lib)
+NOTE: [12/33] espressif/esp-zigbee-lib (*) (/data/build/brmesh-proxy/component_stubs/esp-zigbee-lib)
+NOTE: [13/33] espressif/esp_diag_data_store (*) (/data/build/brmesh-proxy/component_stubs/esp_diag_data_store)
+NOTE: [14/33] espressif/esp_diagnostics (*) (/data/build/brmesh-proxy/component_stubs/esp_diagnostics)
+NOTE: [15/33] espressif/esp_hosted (*) (/data/build/brmesh-proxy/component_stubs/esp_hosted)
+NOTE: [16/33] espressif/esp_insights (*) (/data/build/brmesh-proxy/component_stubs/esp_insights)
+NOTE: [17/33] espressif/esp_modem (*) (/data/build/brmesh-proxy/component_stubs/esp_modem)
+NOTE: [18/33] espressif/esp_rainmaker (*) (/data/build/brmesh-proxy/component_stubs/esp_rainmaker)
+NOTE: [19/33] espressif/esp_rcp_update (*) (/data/build/brmesh-proxy/component_stubs/esp_rcp_update)
+NOTE: [20/33] espressif/esp_schedule (*) (/data/build/brmesh-proxy/component_stubs/esp_schedule)
+NOTE: [21/33] espressif/esp_secure_cert_mgr (*) (/data/build/brmesh-proxy/component_stubs/esp_secure_cert_mgr)
+NOTE: [22/33] espressif/esp_wifi_remote (*) (/data/build/brmesh-proxy/component_stubs/esp_wifi_remote)
+NOTE: [23/33] espressif/json_generator (*) (/data/build/brmesh-proxy/component_stubs/json_generator)
+NOTE: [24/33] espressif/json_parser (*) (/data/build/brmesh-proxy/component_stubs/json_parser)
+NOTE: [25/33] espressif/ksz8851snl (1.2.0)
+NOTE: [26/33] espressif/lan867x (*) (/data/build/brmesh-proxy/component_stubs/lan867x)
+NOTE: [27/33] espressif/mdns (1.16.1)
+NOTE: [28/33] espressif/network_provisioning (*) (/data/build/brmesh-proxy/component_stubs/network_provisioning)
+NOTE: [29/33] espressif/qrcode (*) (/data/build/brmesh-proxy/component_stubs/qrcode)
+NOTE: [30/33] espressif/rmaker_common (*) (/data/build/brmesh-proxy/component_stubs/rmaker_common)
+NOTE: [31/33] espressif/w5500 (1.0.1)
+NOTE: [32/33] joltwallet/littlefs (*) (/data/build/brmesh-proxy/component_stubs/littlefs)
+NOTE: [33/33] idf (6.1.1)
+NOTE: Skipping optional dependency: espressif/esp-sr
+NOTE: Skipping optional dependency: espressif/esp_hosted
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espressif/lan867x
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file /data/build/brmesh-proxy/sdkconfig.brmesh-proxy
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/sdkconfig.rename.esp32c3:4: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_EN: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_EN, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_EN - last mapping is used
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/sdkconfig.rename.esp32c3:5: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_DIS: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_DIS, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_DIS - last mapping is used
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:315: ARDUINO_SELECTIVE_SD has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:320: ARDUINO_SELECTIVE_SD_MMC has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:325: ARDUINO_SELECTIVE_SPIFFS has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:330: ARDUINO_SELECTIVE_FFat has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:335: ARDUINO_SELECTIVE_LittleFS has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:360: ARDUINO_SELECTIVE_ArduinoOTA has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:367: ARDUINO_SELECTIVE_AsyncUDP has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:372: ARDUINO_SELECTIVE_DNSServer has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:377: ARDUINO_SELECTIVE_ESPmDNS has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:382: ARDUINO_SELECTIVE_HTTPClient has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:388: ARDUINO_SELECTIVE_Matter has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:393: ARDUINO_SELECTIVE_NetBIOS has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:398: ARDUINO_SELECTIVE_WebServer has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:405: ARDUINO_SELECTIVE_WiFi has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:410: ARDUINO_SELECTIVE_NetworkClientSecure has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/build/brmesh-proxy/managed_components/espressif__arduino-esp32/Kconfig.projbuild:415: ARDUINO_SELECTIVE_WiFiProv has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/cache/idf/frameworks/6.1.1/components/esp_system/Kconfig:353: ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1 has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+NOTE: /data/cache/idf/frameworks/6.1.1/components/lwip/Kconfig:522: LWIP_IPV6_AUTOCONFIG has user-set value n from /data/build/brmesh-proxy/sdkconfig.brmesh-proxy but is not visible (disabled dependency)
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- App "brmesh-proxy" version: 2026.12.2
+-- Found Python3: /data/cache/idf/penvs/6.1.1/bin/python (found version "3.14.10") found components: Interpreter
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS - Success
+-- Setting up mbedtls configuration
+-- Linkage type is PUBLIC
+--   -> Preprocessing .in script: /data/cache/idf/frameworks/6.1.1/components/esp_system/ld/esp32c3/memory.ld.in
+--   -> Preprocessing .in script: /data/cache/idf/frameworks/6.1.1/components/esp_system/ld/esp32c3/sections.ld.in
+--   -> Applying ldgen processing: /data/build/brmesh-proxy/build/esp-idf/esp_system/ld/sections.ld.in
+-- Component idf::esp_trace will be linked with -Wl,--whole-archive
+-- Configuring done (14.6s)
+-- Generating done (1.0s)
+-- Build files have been written to: /data/build/brmesh-proxy/build
+INFO Compiling with a precompiled header (set ESPHOME_PCH_ENABLE=0 to disable)
+
+[0/2] Re-checking globbed directories...\033[K
+[1/2] Re-running CMake...\033[K
+-- Minimal build - OFF
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32c3
+NOTE: Skipping optional dependency: espressif/esp-sr
+NOTE: Skipping optional dependency: espressif/esp_hosted
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espressif/lan867x
+NOTE: Optional dependency "espressif/libsodium" of "espressif/arduino-esp32 (4.0.0)" is not present in the lock file, solving dependencies.
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-libhelix-mp3 for dependency "chmorgan/esp-libhelix-mp3", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/cbor for dependency "espressif/cbor", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-dsp for dependency "espressif/esp-dsp", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-modbus for dependency "espressif/esp-modbus", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-sr for dependency "espressif/esp-sr", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-zboss-lib for dependency "espressif/esp-zboss-lib", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-zigbee-lib for dependency "espressif/esp-zigbee-lib", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_diag_data_store for dependency "espressif/esp_diag_data_store", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_diagnostics for dependency "espressif/esp_diagnostics", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_hosted for dependency "espressif/esp_hosted", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_insights for dependency "espressif/esp_insights", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_modem for dependency "espressif/esp_modem", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_rainmaker for dependency "espressif/esp_rainmaker", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_rcp_update for dependency "espressif/esp_rcp_update", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_schedule for dependency "espressif/esp_schedule", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_secure_cert_mgr for dependency "espressif/esp_secure_cert_mgr", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_wifi_remote for dependency "espressif/esp_wifi_remote", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/json_generator for dependency "espressif/json_generator", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/json_parser for dependency "espressif/json_parser", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/lan867x for dependency "espressif/lan867x", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/network_provisioning for dependency "espressif/network_provisioning", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/qrcode for dependency "espressif/qrcode", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/rmaker_common for dependency "espressif/rmaker_common", specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/littlefs for dependency "joltwallet/littlefs", specified in /data/build/brmesh-proxy/src/idf_component.yml
+....NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-libhelix-mp3 for dependency "chmorgan/esp-libhelix-mp3" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-dsp for dependency "espressif/esp-dsp" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-modbus for dependency "espressif/esp-modbus" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp-zigbee-lib for dependency "espressif/esp-zigbee-lib" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_insights for dependency "espressif/esp_insights" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_modem for dependency "espressif/esp_modem" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/esp_rainmaker for dependency "espressif/esp_rainmaker" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Applying override for dependency "espressif/libsodium" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/qrcode for dependency "espressif/qrcode" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+NOTE: Using component placed at /data/build/brmesh-proxy/component_stubs/littlefs for dependency "joltwallet/littlefs" (introduced by component "espressif/arduino-esp32"), specified in /data/build/brmesh-proxy/src/idf_component.yml
+.................................NOTE: Processing 33 dependencies:
+NOTE: [1/33] chmorgan/esp-libhelix-mp3 (*) (/data/build/brmesh-proxy/component_stubs/esp-libhelix-mp3)
+NOTE: [2/33] esphome/libsodium (1.10021.12)
+NOTE: [3/33] esphome/noise-c (0.1.31)
+NOTE: [4/33] espressif/arduino-esp32 (4.0.0)
+NOTE: [5/33] espressif/cbor (*) (/data/build/brmesh-proxy/component_stubs/cbor)
+NOTE: [6/33] espressif/cjson (1.7.19~2)
+NOTE: [7/33] espressif/dm9051 (1.1.1)
+NOTE: [8/33] espressif/esp-dsp (*) (/data/build/brmesh-proxy/component_stubs/esp-dsp)
+NOTE: [9/33] espressif/esp-modbus (*) (/data/build/brmesh-proxy/component_stubs/esp-modbus)
+NOTE: [10/33] espressif/esp-sr (*) (/data/build/brmesh-proxy/component_stubs/esp-sr)
+NOTE: [11/33] espressif/esp-zboss-lib (*) (/data/build/brmesh-proxy/component_stubs/esp-zboss-lib)
+NOTE: [12/33] espressif/esp-zigbee-lib (*) (/data/build/brmesh-proxy/component_stubs/esp-zigbee-lib)
+NOTE: [13/33] espressif/esp_diag_data_store (*) (/data/build/brmesh-proxy/component_stubs/esp_diag_data_store)
+NOTE: [14/33] espressif/esp_diagnostics (*) (/data/build/brmesh-proxy/component_stubs/esp_diagnostics)
+NOTE: [15/33] espressif/esp_hosted (*) (/data/build/brmesh-proxy/component_stubs/esp_hosted)
+NOTE: [16/33] espressif/esp_insights (*) (/data/build/brmesh-proxy/component_stubs/esp_insights)
+NOTE: [17/33] espressif/esp_modem (*) (/data/build/brmesh-proxy/component_stubs/esp_modem)
+NOTE: [18/33] espressif/esp_rainmaker (*) (/data/build/brmesh-proxy/component_stubs/esp_rainmaker)
+NOTE: [19/33] espressif/esp_rcp_update (*) (/data/build/brmesh-proxy/component_stubs/esp_rcp_update)
+NOTE: [20/33] espressif/esp_schedule (*) (/data/build/brmesh-proxy/component_stubs/esp_schedule)
+NOTE: [21/33] espressif/esp_secure_cert_mgr (*) (/data/build/brmesh-proxy/component_stubs/esp_secure_cert_mgr)
+NOTE: [22/33] espressif/esp_wifi_remote (*) (/data/build/brmesh-proxy/component_stubs/esp_wifi_remote)
+NOTE: [23/33] espressif/json_generator (*) (/data/build/brmesh-proxy/component_stubs/json_generator)
+NOTE: [24/33] espressif/json_parser (*) (/data/build/brmesh-proxy/component_stubs/json_parser)
+NOTE: [25/33] espressif/ksz8851snl (1.2.0)
+NOTE: [26/33] espressif/lan867x (*) (/data/build/brmesh-proxy/component_stubs/lan867x)
+NOTE: [27/33] espressif/mdns (1.16.1)
+NOTE: [28/33] espressif/network_provisioning (*) (/data/build/brmesh-proxy/component_stubs/network_provisioning)
+NOTE: [29/33] espressif/qrcode (*) (/data/build/brmesh-proxy/component_stubs/qrcode)
+NOTE: [30/33] espressif/rmaker_common (*) (/data/build/brmesh-proxy/component_stubs/rmaker_common)
+NOTE: [31/33] espressif/w5500 (1.0.1)
+NOTE: [32/33] joltwallet/littlefs (*) (/data/build/brmesh-proxy/component_stubs/littlefs)
+NOTE: [33/33] idf (6.1.1)
+NOTE: Skipping optional dependency: espressif/esp-sr
+NOTE: Skipping optional dependency: espressif/esp_hosted
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espressif/lan867x
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file /data/build/brmesh-proxy/sdkconfig.brmesh-proxy
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/sdkconfig.rename.esp32c3:4: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_EN: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_EN, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_EN - last mapping is used
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/sdkconfig.rename.esp32c3:5: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_DIS: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_DIS, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_DIS - last mapping is used
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished successfully
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- App "brmesh-proxy" version: 2026.12.2
+-- Setting up mbedtls configuration
+-- Linkage type is PUBLIC
+--   -> Preprocessing .in script: /data/cache/idf/frameworks/6.1.1/components/esp_system/ld/esp32c3/memory.ld.in
+--   -> Preprocessing .in script: /data/cache/idf/frameworks/6.1.1/components/esp_system/ld/esp32c3/sections.ld.in
+--   -> Applying ldgen processing: /data/build/brmesh-proxy/build/esp-idf/esp_system/ld/sections.ld.in
+-- Component idf::esp_trace will be linked with -Wl,--whole-archive
+-- Configuring done (12.7s)
+-- Generating done (0.9s)
+-- Build files have been written to: /data/build/brmesh-proxy/build
+
+[0/4] Re-checking globbed directories...\033[K
+[1/1230] Generating project_elf_src_esp32c3.c\033[K
+[2/1230] Preprocessing linker script /data/cache/idf/frameworks/6.1.1/components/esp_system/ld/esp32c3/sections.ld.in -> /data/build/brmesh-proxy/build/esp-idf/esp_system/ld/sections.ld.in\033[K
+[3/1230] Preprocessing linker script /data/cache/idf/frameworks/6.1.1/components/esp_system/ld/esp32c3/memory.ld.in -> /data/build/brmesh-proxy/build/esp-idf/esp_system/ld/memory.ld\033[K
+[4/1230] Generating ../../ota_data_initial.bin\033[K
+[5/1230] Building C object esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/port/riscv/gdbstub_riscv.c.obj\033[K
+[6/1230] Building C object esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/gdbstub_transport.c.obj\033[K
+[7/1230] Building C object esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/port/riscv/target_xml.c.obj\033[K
+[8/1230] Building C object esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/packet.c.obj\033[K
+[9/1230] Generating ../../partition_table/partition-table.bin\033[K
+Partition table binary generated. Contents:
+*******************************************************************************
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+otadata,data,ota,0x9000,8K,
+phy_init,data,phy,0xb000,4K,
+app0,app,ota_0,0x10000,1792K,
+app1,app,ota_1,0x1d0000,1792K,
+eeprom,data,153,0x390000,4K,
+spiffs,data,spiffs,0x391000,60K,
+nvs,data,nvs,0x3a0000,384K,
+*******************************************************************************
+
+[10/1230] Building C object esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/port/riscv/rv_decode.c.obj\033[K
+[11/1230] Building C object esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/gdbstub.c.obj\033[K
+[12/1230] Linking C static library esp-idf/esp_gdbstub/libesp_gdbstub.a\033[K
+[13/1230] Building C object esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/lib/http_utils.c.obj\033[K
+[14/1230] Building C object esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/lib/http_header.c.obj\033[K
+[15/1230] Building C object esp-idf/esp_https_ota/CMakeFiles/__idf_esp_https_ota.dir/src/esp_https_ota.c.obj\033[K
+[16/1230] Linking C static library esp-idf/esp_https_ota/libesp_https_ota.a\033[K
+[17/1230] Building C object esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/lib/http_auth.c.obj\033[K
+[18/1230] Building C object esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_socks_proxy.c.obj\033[K
+[19/1230] Building C object esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport.c.obj\033[K
+[20/1230] Building C object esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_internal.c.obj\033[K
+[21/1230] Building C object esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/esp_http_client.c.obj\033[K
+[22/1230] Building C object esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp-tls-crypto/esp_tls_crypto.c.obj\033[K
+[23/1230] Linking C static library esp-idf/esp_http_client/libesp_http_client.a\033[K
+[24/1230] Building C object esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls_platform_port.c.obj\033[K
+[25/1230] Building C object esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls_error_capture.c.obj\033[K
+[26/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/lib_printf.c.obj\033[K
+[27/1230] Building C object esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls.c.obj\033[K
+[28/1230] Building C object esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_ssl.c.obj\033[K
+[29/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/smartconfig.c.obj\033[K
+[30/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/mesh_event.c.obj\033[K
+[31/1230] Building C object esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls_mbedtls.c.obj\033[K
+[32/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_init.c.obj\033[K
+[33/1230] Building C object esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_ws.c.obj\033[K
+[34/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_default_ap.c.obj\033[K
+[35/1230] Linking C static library esp-idf/tcp_transport/libtcp_transport.a\033[K
+[36/1230] Linking C static library esp-idf/esp-tls/libesp-tls.a\033[K
+[37/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/ftm_load_calibration.c.obj\033[K
+[38/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_default.c.obj\033[K
+[39/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_netif.c.obj\033[K
+[40/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/regulatory/esp_wifi_regulatory.c.obj\033[K
+[41/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/remote/esp_eap_client_remote_weak.c.obj\033[K
+[42/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/smartconfig_ack.c.obj\033[K
+[43/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/esp32c3/esp_adapter.c.obj\033[K
+[44/1230] Building C object esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/src/coexist_debug_diagram.c.obj\033[K
+[45/1230] Building C object esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/src/coexist_debug.c.obj\033[K
+[46/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/remote/esp_wifi_remote_weak.c.obj\033[K
+[47/1230] Building C object esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/esp32c3/esp_coex_adapter.c.obj\033[K
+[48/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/port/os_xtensa.c.obj\033[K
+[49/1230] Building C object esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/remote/esp_wifi_remote_net2.c.obj\033[K
+[50/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/ap_config.c.obj\033[K
+[51/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/ieee802_1x.c.obj\033[K
+[52/1230] Building C object esp-idf/http_parser/CMakeFiles/__idf_http_parser.dir/http_parser.c.obj\033[K
+[53/1230] Linking C static library esp-idf/http_parser/libhttp_parser.a\033[K
+[54/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/pmksa_cache_auth.c.obj\033[K
+[55/1230] Linking C static library esp-idf/esp_wifi/libesp_wifi.a\033[K
+[56/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/sta_info.c.obj\033[K
+[57/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/port/eloop.c.obj\033[K
+[58/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/wpa_auth_ie.c.obj\033[K
+[59/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/comeback_token.c.obj\033[K
+[60/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/dragonfly.c.obj\033[K
+[61/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/ieee802_11.c.obj\033[K
+[62/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/bitfield.c.obj\033[K
+[63/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha256-kdf.c.obj\033[K
+[64/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-siv.c.obj\033[K
+[65/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/sae.c.obj\033[K
+[66/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/wpa_common.c.obj\033[K
+[67/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/ccmp.c.obj\033[K
+[68/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/crypto_ops.c.obj\033[K
+[69/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/wpa_auth.c.obj\033[K
+[70/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/dh_group5.c.obj\033[K
+[71/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-gcm.c.obj\033[K
+[72/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/dh_groups.c.obj\033[K
+[73/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha384-tlsprf.c.obj\033[K
+[74/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha1-tlsprf.c.obj\033[K
+[75/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha256-prf.c.obj\033[K
+[76/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha256-tlsprf.c.obj\033[K
+[77/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha1-prf.c.obj\033[K
+[78/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha384-prf.c.obj\033[K
+[79/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/ms_funcs.c.obj\033[K
+[80/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/md4-internal.c.obj\033[K
+[81/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_common/eap_wsc_common.c.obj\033[K
+[82/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha1-tprf.c.obj\033[K
+[83/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/chap.c.obj\033[K
+[84/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_common.c.obj\033[K
+[85/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_peap_common.c.obj\033[K
+[86/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap.c.obj\033[K
+[87/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/ieee802_11_common.c.obj\033[K
+[88/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_tls.c.obj\033[K
+[89/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/mschapv2.c.obj\033[K
+[90/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_mschapv2.c.obj\033[K
+[91/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_peap.c.obj\033[K
+[92/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_fast_common.c.obj\033[K
+[93/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_tls_common.c.obj\033[K
+[94/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/rsn_supp/pmksa_cache.c.obj\033[K
+[95/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_fast_pac.c.obj\033[K
+[96/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/rsn_supp/wpa_ie.c.obj\033[K
+[97/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_ttls.c.obj\033[K
+[98/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/base64.c.obj\033[K
+[99/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/ext_password.c.obj\033[K
+[100/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_fast.c.obj\033[K
+[101/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/common.c.obj\033[K
+[102/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/uuid.c.obj\033[K
+[103/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/wpabuf.c.obj\033[K
+[104/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/wpa_debug.c.obj\033[K
+[105/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps.c.obj\033[K
+[106/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/json.c.obj\033[K
+[107/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_attr_build.c.obj\033[K
+[108/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_attr_process.c.obj\033[K
+[109/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_attr_parse.c.obj\033[K
+[110/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/rsn_supp/wpa.c.obj\033[K
+[111/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpa2_api_port.c.obj\033[K
+[112/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_common.c.obj\033[K
+[113/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_dev_attr.c.obj\033[K
+[114/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpa_main.c.obj\033[K
+[115/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_enrollee.c.obj\033[K
+[116/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpas_glue.c.obj\033[K
+[117/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_common.c.obj\033[K
+[118/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_nan_supplicant.c.obj\033[K
+[119/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_owe.c.obj\033[K
+[120/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_eap_client.c.obj\033[K
+[121/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpa3.c.obj\033[K
+[122/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_hostap.c.obj\033[K
+[123/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/pkcs1.c.obj\033[K
+[124/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/asn1.c.obj\033[K
+[125/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wps.c.obj\033[K
+[126/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/pkcs8.c.obj\033[K
+[127/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/rsa.c.obj\033[K
+[128/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/pkcs5.c.obj\033[K
+[129/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/tls_internal.c.obj\033[K
+[130/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_client.c.obj\033[K
+[131/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/bignum.c.obj\033[K
+[132/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_common.c.obj\033[K
+[133/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_cred.c.obj\033[K
+[134/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_client_read.c.obj\033[K
+[135/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_record.c.obj\033[K
+[136/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_client_write.c.obj\033[K
+[137/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/tlsv1_client_ocsp.c.obj\033[K
+[138/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls-rsa.c.obj\033[K
+[139/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls-bignum.c.obj\033[K
+[140/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/fastpsk.c.obj\033[K
+[141/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls.c.obj\033[K
+[142/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/rc4.c.obj\033[K
+[143/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/des-internal.c.obj\033[K
+[144/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-wrap.c.obj\033[K
+[145/1230] Linking C static library esp-idf/esp_coex/libesp_coex.a\033[K
+[146/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-unwrap.c.obj\033[K
+[147/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/tls/x509v3.c.obj\033[K
+[148/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_debug.c.obj\033[K
+[149/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/lib_printf.c.obj\033[K
+[150/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_override.c.obj\033[K
+[151/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-ccm.c.obj\033[K
+[152/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/esp32c3/phy_init_data.c.obj\033[K
+[153/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_common.c.obj\033[K
+[154/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/btbb_init.c.obj\033[K
+[155/1230] Building C object esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_init.c.obj\033[K
+[156/1230] Building C object esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls-ec.c.obj\033[K
+[157/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_item_hash_list.cpp.obj\033[K
+[158/1230] Linking C static library esp-idf/wpa_supplicant/libwpa_supplicant.a\033[K
+[159/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_cxx_api.cpp.obj\033[K
+[160/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_api.cpp.obj\033[K
+[161/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_pagemanager.cpp.obj\033[K
+[162/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_page.cpp.obj\033[K
+[163/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_handle_simple.cpp.obj\033[K
+[164/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_partition.cpp.obj\033[K
+[165/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_storage.cpp.obj\033[K
+[166/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_platform.cpp.obj\033[K
+[167/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_partition_lookup.cpp.obj\033[K
+[168/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_handle_locked.cpp.obj\033[K
+[169/1230] Building C object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_bootloader.c.obj\033[K
+[170/1230] Linking C static library esp-idf/esp_phy/libesp_phy.a\033[K
+[171/1230] Building C object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_bootloader_aes.c.obj\033[K
+[172/1230] Building C object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_bootloader_xts_aes.c.obj\033[K
+[173/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/esp_netif_handlers.c.obj\033[K
+[174/1230] Building C object esp-idf/nvs_sec_provider/CMakeFiles/__idf_nvs_sec_provider.dir/nvs_sec_provider.c.obj\033[K
+[175/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/esp_netif_objects.c.obj\033[K
+[176/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/esp_netif_defaults.c.obj\033[K
+[177/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/esp_netif_sntp.c.obj\033[K
+[178/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/esp_netif_lwip_defaults.c.obj\033[K
+[179/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_encrypted_partition.cpp.obj\033[K
+[180/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/netif/wlanif.c.obj\033[K
+[181/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/netif/ethernetif.c.obj\033[K
+[182/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/netif/esp_pbuf_ref.c.obj\033[K
+[183/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_types.cpp.obj\033[K
+[184/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/err.c.obj\033[K
+[185/1230] Building CXX object esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_partition_manager.cpp.obj\033[K
+[186/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/sntp/sntp.c.obj\033[K
+[187/1230] Linking C static library esp-idf/nvs_flash/libnvs_flash.a\033[K
+[188/1230] Linking C static library esp-idf/nvs_sec_provider/libnvs_sec_provider.a\033[K
+[189/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/if_api.c.obj\033[K
+[190/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/netbuf.c.obj\033[K
+[191/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/netdb.c.obj\033[K
+[192/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/api_lib.c.obj\033[K
+[193/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/netifapi.c.obj\033[K
+[194/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/api_msg.c.obj\033[K
+[195/1230] Building C object esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/esp_netif_lwip.c.obj\033[K
+[196/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/apps/sntp/sntp.c.obj\033[K
+[197/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/apps/netbiosns/netbiosns.c.obj\033[K
+[198/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/def.c.obj\033[K
+[199/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/tcpip.c.obj\033[K
+[200/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/init.c.obj\033[K
+[201/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/inet_chksum.c.obj\033[K
+[202/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ip.c.obj\033[K
+[203/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/mem.c.obj\033[K
+[204/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/dns.c.obj\033[K
+[205/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/memp.c.obj\033[K
+[206/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/raw.c.obj\033[K
+[207/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/sys.c.obj\033[K
+[208/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/netif.c.obj\033[K
+[209/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/pbuf.c.obj\033[K
+[210/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/timeouts.c.obj\033[K
+[211/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/tcp_out.c.obj\033[K
+[212/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/sockets.c.obj\033[K
+[213/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/udp.c.obj\033[K
+[214/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/tcp.c.obj\033[K
+[215/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/icmp.c.obj\033[K
+[216/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/etharp.c.obj\033[K
+[217/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/igmp.c.obj\033[K
+[218/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4_napt.c.obj\033[K
+[219/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/dhcp.c.obj\033[K
+[220/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/tcp_in.c.obj\033[K
+[221/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4_addr.c.obj\033[K
+[222/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/bridgeif.c.obj\033[K
+[223/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ethernet.c.obj\033[K
+[224/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4_frag.c.obj\033[K
+[225/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4.c.obj\033[K
+[226/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/bridgeif_fdb.c.obj\033[K
+[227/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/slipif.c.obj\033[K
+[228/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/sockets_ext.c.obj\033[K
+[229/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/hooks/tcp_isn_default.c.obj\033[K
+[230/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/if_index.c.obj\033[K
+[231/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/debug/lwip_debug.c.obj\033[K
+[232/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/hooks/lwip_default_hooks.c.obj\033[K
+[233/1230] Linking C static library esp-idf/esp_netif/libesp_netif.a\033[K
+[234/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/esp32xx/vfs_lwip.c.obj\033[K
+[235/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/freertos/sys_arch.c.obj\033[K
+[236/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/acd_dhcp_check.c.obj\033[K
+[237/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/ping/ping_sock.c.obj\033[K
+[238/1230] Building C object esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_calls.c.obj\033[K
+[239/1230] Building C object esp-idf/vfs/CMakeFiles/__idf_vfs.dir/nullfs.c.obj\033[K
+[240/1230] Building C object esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_semihost.c.obj\033[K
+[241/1230] Building C object esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_eventfd.c.obj\033[K
+[242/1230] Building C object esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs.c.obj\033[K
+[243/1230] Building C object esp-idf/esp_event/CMakeFiles/__idf_esp_event.dir/default_event_loop.c.obj\033[K
+[244/1230] Building C object esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/dhcpserver/dhcpserver.c.obj\033[K
+[245/1230] Building C object esp-idf/esp_event/CMakeFiles/__idf_esp_event.dir/esp_event_private.c.obj\033[K
+[246/1230] Linking C static library esp-idf/lwip/liblwip.a\033[K
+[247/1230] Linking C static library esp-idf/vfs/libvfs.a\033[K
+[248/1230] Building C object esp-idf/esp_driver_usb_serial_jtag/CMakeFiles/__idf_esp_driver_usb_serial_jtag.dir/src/usb_serial_jtag_connection_monitor.c.obj\033[K
+[249/1230] Building C object esp-idf/esp_driver_usb_serial_jtag/CMakeFiles/__idf_esp_driver_usb_serial_jtag.dir/src/usb_serial_jtag.c.obj\033[K
+[250/1230] Building C object esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uart_wakeup.c.obj\033[K
+[251/1230] Building C object esp-idf/esp_driver_usb_serial_jtag/CMakeFiles/__idf_esp_driver_usb_serial_jtag.dir/src/usb_serial_jtag_vfs.c.obj\033[K
+[252/1230] Building C object esp-idf/esp_psram/CMakeFiles/__idf_esp_psram.dir/system_layer/esp_psram_mspi.c.obj\033[K
+[253/1230] Building C object esp-idf/esp_event/CMakeFiles/__idf_esp_event.dir/esp_event.c.obj\033[K
+[254/1230] Linking C static library esp-idf/esp_event/libesp_event.a\033[K
+[255/1230] Building C object esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uart_vfs.c.obj\033[K
+[256/1230] Linking C static library esp-idf/esp_driver_usb_serial_jtag/libesp_driver_usb_serial_jtag.a\033[K
+[257/1230] Building C object esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uhci.c.obj\033[K
+[258/1230] Building CXX object esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_init.cpp.obj\033[K
+[259/1230] Building CXX object esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_exception_stubs.cpp.obj\033[K
+[260/1230] Building C object esp-idf/esp_ringbuf/CMakeFiles/__idf_esp_ringbuf.dir/ringbuf.c.obj\033[K
+[261/1230] Building CXX object esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_guards.cpp.obj\033[K
+[262/1230] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_local_storage.c.obj\033[K
+[263/1230] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_cond_var.c.obj\033[K
+[264/1230] Building C object esp-idf/app_update/CMakeFiles/__idf_app_update.dir/esp_ota_ops.c.obj\033[K
+[265/1230] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_rwlock.c.obj\033[K
+[266/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/init.c.obj\033[K
+[267/1230] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_semaphore.c.obj\033[K
+[268/1230] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread.c.obj\033[K
+[269/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/assert.c.obj\033[K
+[270/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/abort.c.obj\033[K
+[271/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/heap.c.obj\033[K
+[272/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/pthread.c.obj\033[K
+[273/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/random.c.obj\033[K
+[274/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/getentropy.c.obj\033[K
+[275/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/termios.c.obj\033[K
+[276/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/locks.c.obj\033[K
+[277/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/poll.c.obj\033[K
+[278/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/sysconf.c.obj\033[K
+[279/1230] Building C object esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uart.c.obj\033[K
+[280/1230] Linking C static library esp-idf/esp_driver_uart/libesp_driver_uart.a\033[K
+[281/1230] Linking C static library esp-idf/esp_ringbuf/libesp_ringbuf.a\033[K
+[282/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/realpath.c.obj\033[K
+[283/1230] Linking C static library esp-idf/esp_psram/libesp_psram.a\033[K
+[284/1230] Linking C static library esp-idf/app_update/libapp_update.a\033[K
+[285/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/timekeeping.c.obj\033[K
+[286/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/scandir.c.obj\033[K
+[287/1230] Linking C static library esp-idf/cxx/libcxx.a\033[K
+[288/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/esp_time_impl.c.obj\033[K
+[289/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/time.c.obj\033[K
+[290/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/reent_syscalls.c.obj\033[K
+[291/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/memcpy.c.obj\033[K
+[292/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/memmove.c.obj\033[K
+[293/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/syscalls.c.obj\033[K
+[294/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/string/strncpy.c.obj\033[K
+[295/1230] Building ASM object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/strcmp.S.obj\033[K
+[296/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/string/memcmp.c.obj\033[K
+[297/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/strcpy.c.obj\033[K
+[298/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/picolibc/rand.c.obj\033[K
+[299/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/string/strncmp.c.obj\033[K
+[300/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/picolibc/timespec_get.c.obj\033[K
+[301/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/picolibc/picolibc_init.c.obj\033[K
+[302/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/picolibc/errno.c.obj\033[K
+[303/1230] Linking C static library esp-idf/pthread/libpthread.a\033[K
+[304/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/stdatomic.c.obj\033[K
+[305/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/picolibc/open_memstream.c.obj\033[K
+[306/1230] Building C object esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/picolibc/bufio_setvbuf.c.obj\033[K
+[307/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/heap_idf.c.obj\033[K
+[308/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/app_startup.c.obj\033[K
+[309/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/port_common.c.obj\033[K
+[310/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/port_systick.c.obj\033[K
+[311/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/list.c.obj\033[K
+[312/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/timers.c.obj\033[K
+[313/1230] Building ASM object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/portasm.S.obj\033[K
+[314/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/port.c.obj\033[K
+[315/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/event_groups.c.obj\033[K
+[316/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/idf_additions_event_groups.c.obj\033[K
+[317/1230] Linking C static library esp-idf/esp_libc/libesp_libc.a\033[K
+[318/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/esp_cpu_intr.c.obj\033[K
+[319/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/stream_buffer.c.obj\033[K
+[320/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/idf_additions.c.obj\033[K
+[321/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/queue.c.obj\033[K
+[322/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_memory_utils.c.obj\033[K
+[323/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/cpu.c.obj\033[K
+[324/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/mspi/esp_mspi_align/esp_mspi_align.c.obj\033[K
+[325/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/cpu_region_protect.c.obj\033[K
+[326/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/clk_ctrl_os.c.obj\033[K
+[327/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_clk.c.obj\033[K
+[328/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/revision.c.obj\033[K
+[329/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/hw_random.c.obj\033[K
+[330/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/mac_addr.c.obj\033[K
+[331/1230] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/tasks.c.obj\033[K
+[332/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/rtc_module.c.obj\033[K
+[333/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_gpio_reserve.c.obj\033[K
+[334/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/periph_ctrl.c.obj\033[K
+[335/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/regi2c_ctrl.c.obj\033[K
+[336/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/io_mux.c.obj\033[K
+[337/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sar_periph_ctrl_common.c.obj\033[K
+[338/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/intr_alloc.c.obj\033[K
+[339/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/io_mux.c.obj\033[K
+[340/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sar_tsens_ctrl.c.obj\033[K
+[341/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/esp_clk_tree.c.obj\033[K
+[342/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/spi_share_hw_ctrl.c.obj\033[K
+[343/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/clk_utils.c.obj\033[K
+[344/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/heap_align_hw.c.obj\033[K
+[345/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/adc_share_hw_ctrl.c.obj\033[K
+[346/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/spi_bus_lock.c.obj\033[K
+[347/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_cache.c.obj\033[K
+[348/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_modem.c.obj\033[K
+[349/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp_clk_tree_common.c.obj\033[K
+[350/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_mspi.c.obj\033[K
+[351/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_usb.c.obj\033[K
+[352/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_console.c.obj\033[K
+[353/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_event.c.obj\033[K
+[354/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_uart.c.obj\033[K
+[355/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/systimer.c.obj\033[K
+[356/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/mspi/mspi_timing_tuning/mspi_timing_tuning.c.obj\033[K
+[357/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/mspi/mspi_intr/mspi_intr.c.obj\033[K
+[358/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_gpio.c.obj\033[K
+[359/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_wake_stub.c.obj\033[K
+[360/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/power_supply/brownout.c.obj\033[K
+[361/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_clk_init.c.obj\033[K
+[362/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_clock_output.c.obj\033[K
+[363/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_modes.c.obj\033[K
+[364/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/chip_info.c.obj\033[K
+[365/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_clk.c.obj\033[K
+[366/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_sleep.c.obj\033[K
+[367/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_init.c.obj\033[K
+[368/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_time.c.obj\033[K
+[369/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp_memprot_conv.c.obj\033[K
+[370/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/adc2_init_cal.c.obj\033[K
+[371/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/sar_periph_ctrl.c.obj\033[K
+[372/1230] Linking C static library esp-idf/freertos/libfreertos.a\033[K
+[373/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/lowpower/port/esp32c3/sleep_cpu.c.obj\033[K
+[374/1230] Building C object esp-idf/esp_hal_pmu/CMakeFiles/__idf_esp_hal_pmu.dir/esp32c3/rtc_cntl_hal.c.obj\033[K
+[375/1230] Building C object esp-idf/esp_hal_pmu/CMakeFiles/__idf_esp_hal_pmu.dir/brownout_hal.c.obj\033[K
+[376/1230] Building C object esp-idf/esp_hal_gpio/CMakeFiles/__idf_esp_hal_gpio.dir/esp32c3/dedic_gpio_periph.c.obj\033[K
+[377/1230] Building C object esp-idf/esp_hal_usb/CMakeFiles/__idf_esp_hal_usb.dir/usb_serial_jtag_hal.c.obj\033[K
+[378/1230] Building C object esp-idf/esp_hal_gpio/CMakeFiles/__idf_esp_hal_gpio.dir/sdm_hal.c.obj\033[K
+[379/1230] Building C object esp-idf/esp_hal_gpio/CMakeFiles/__idf_esp_hal_gpio.dir/esp32c3/sdm_periph.c.obj\033[K
+[380/1230] Building C object esp-idf/esp_hal_gpio/CMakeFiles/__idf_esp_hal_gpio.dir/gpio_hal.c.obj\033[K
+[381/1230] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/interrupts.c.obj\033[K
+[382/1230] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/dport_access_common.c.obj\033[K
+[383/1230] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/gpio_periph.c.obj\033[K
+[384/1230] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/power_supply_periph.c.obj\033[K
+[385/1230] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/lldesc.c.obj\033[K
+[386/1230] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/mpi_periph.c.obj\033[K
+[387/1230] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/esp_memprot.c.obj\033[K
+[388/1230] Linking C static library esp-idf/esp_hw_support/libesp_hw_support.a\033[K
+[389/1230] Linking C static library esp-idf/esp_hal_pmu/libesp_hal_pmu.a\033[K
+[390/1230] Linking C static library esp-idf/esp_hal_usb/libesp_hal_usb.a\033[K
+[391/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps_base.c.obj\033[K
+[392/1230] Linking C static library esp-idf/esp_hal_gpio/libesp_hal_gpio.a\033[K
+[393/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps_init.c.obj\033[K
+[394/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/port/esp32c3/memory_layout.c.obj\033[K
+[395/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/port/memory_layout_utils.c.obj\033[K
+[396/1230] Linking C static library esp-idf/soc/libsoc.a\033[K
+[397/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_timestamp.c.obj\033[K
+[398/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_timestamp_common.c.obj\033[K
+[399/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/multi_heap.c.obj\033[K
+[400/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_lock.c.obj\033[K
+[401/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps.c.obj\033[K
+[402/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/util.c.obj\033[K
+[403/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/util.c.obj\033[K
+[404/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/buffer/log_buffers.c.obj\033[K
+[405/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_print.c.obj\033[K
+[406/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_format_text.c.obj\033[K
+[407/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log.c.obj\033[K
+[408/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/log_level.c.obj\033[K
+[409/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/tag_log_level/tag_log_level.c.obj\033[K
+[410/1230] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_write.c.obj\033[K
+[411/1230] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/hal_utils.c.obj\033[K
+[412/1230] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/efuse_hal.c.obj\033[K
+[413/1230] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/cache_hal.c.obj\033[K
+[414/1230] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32c3/efuse_hal.c.obj\033[K
+[415/1230] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/mmu_hal.c.obj\033[K
+[416/1230] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/tlsf/tlsf.c.obj\033[K
+[417/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_crc.c.obj\033[K
+[418/1230] Linking C static library esp-idf/heap/libheap.a\033[K
+[419/1230] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/color_hal.c.obj\033[K
+[420/1230] Linking C static library esp-idf/log/liblog.a\033[K
+[421/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_sys.c.obj\033[K
+[422/1230] Linking C static library esp-idf/hal/libhal.a\033[K
+[423/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_efuse.c.obj\033[K
+[424/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_serial_output.c.obj\033[K
+[425/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_spiflash.c.obj\033[K
+[426/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_print.c.obj\033[K
+[427/1230] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_gpio.c.obj\033[K
+[428/1230] Linking C static library esp-idf/esp_rom/libesp_rom.a\033[K
+[429/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_ipc.c.obj\033[K
+[430/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_err.c.obj\033[K
+[431/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/crosscore_int.c.obj\033[K
+[432/1230] Building C object esp-idf/esp_common/CMakeFiles/__idf_esp_common.dir/src/esp_err_to_name.c.obj\033[K
+[433/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/startup.c.obj\033[K
+[434/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_system.c.obj\033[K
+[435/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/freertos_hooks.c.obj\033[K
+[436/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/panic.c.obj\033[K
+[437/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/stack_check.c.obj\033[K
+[438/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/system_time.c.obj\033[K
+[439/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/startup_funcs.c.obj\033[K
+[440/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/xt_wdt.c.obj\033[K
+[441/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/ubsan.c.obj\033[K
+[442/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/int_wdt.c.obj\033[K
+[443/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/debug_assist.c.obj\033[K
+[444/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/task_wdt/task_wdt_impl_timergroup.c.obj\033[K
+[445/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/task_wdt/task_wdt.c.obj\033[K
+[446/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/esp_system_chip.c.obj\033[K
+[447/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/cpu_start.c.obj\033[K
+[448/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/panic_handler.c.obj\033[K
+[449/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/image_process.c.obj\033[K
+[450/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/expression_with_stack.c.obj\033[K
+[451/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/debug_helpers.c.obj\033[K
+[452/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/debug_stubs.c.obj\033[K
+[453/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/panic_arch.c.obj\033[K
+[454/1230] Linking C static library esp-idf/esp_common/libesp_common.a\033[K
+[455/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/clk.c.obj\033[K
+[456/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/reset_reason.c.obj\033[K
+[457/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/cache_err_int.c.obj\033[K
+[458/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/flash_brownout_hook.c.obj\033[K
+[459/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/apb_backup_dma.c.obj\033[K
+[460/1230] Building C object esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/system_internal.c.obj\033[K
+[461/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_drivers.c.obj\033[K
+[462/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_issi.c.obj\033[K
+[463/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_mxic.c.obj\033[K
+[464/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_gd.c.obj\033[K
+[465/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_boya.c.obj\033[K
+[466/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_winbond.c.obj\033[K
+[467/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_th.c.obj\033[K
+[468/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_blockdev.c.obj\033[K
+[469/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_generic.c.obj\033[K
+[470/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/cache_utils.c.obj\033[K
+[471/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_mxic_opi.c.obj\033[K
+[472/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/memspi_host_driver.c.obj\033[K
+[473/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/flash_ops.c.obj\033[K
+[474/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_wrap.c.obj\033[K
+[475/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_os_func_noos.c.obj\033[K
+[476/1230] Linking C static library esp-idf/esp_system/libesp_system.a\033[K
+[477/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/esp_flash_spi_init.c.obj\033[K
+[478/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/flash_mmap.c.obj\033[K
+[479/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_os_func_app.c.obj\033[K
+[480/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common_loader.c.obj\033[K
+[481/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common.c.obj\033[K
+[482/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_clock_init.c.obj\033[K
+[483/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_mem.c.obj\033[K
+[484/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random.c.obj\033[K
+[485/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_efuse.c.obj\033[K
+[486/1230] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/esp_flash_api.c.obj\033[K
+[487/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_encrypt.c.obj\033[K
+[488/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/secure_boot.c.obj\033[K
+[489/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random_esp32c3.c.obj\033[K
+[490/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash_config_esp32c3.c.obj\033[K
+[491/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/flash_qio_mode.c.obj\033[K
+[492/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_partitions.c.obj\033[K
+[493/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash.c.obj\033[K
+[494/1230] Linking C static library esp-idf/spi_flash/libspi_flash.a\033[K
+[495/1230] Building C object esp-idf/esp_hal_ana_conv/CMakeFiles/__idf_esp_hal_ana_conv.dir/esp32c3/adc_periph.c.obj\033[K
+[496/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32c3/secure_boot_secure_features.c.obj\033[K
+[497/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_sha.c.obj\033[K
+[498/1230] Building C object esp-idf/esp_hal_ana_conv/CMakeFiles/__idf_esp_hal_ana_conv.dir/temperature_sensor_hal.c.obj\033[K
+[499/1230] Building C object esp-idf/esp_hal_ana_conv/CMakeFiles/__idf_esp_hal_ana_conv.dir/adc_oneshot_hal.c.obj\033[K
+[500/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_utility.c.obj\033[K
+[501/1230] Building C object esp-idf/esp_hal_ana_conv/CMakeFiles/__idf_esp_hal_ana_conv.dir/esp32c3/temperature_sensor_periph.c.obj\033[K
+[502/1230] Building C object esp-idf/esp_hal_wdt/CMakeFiles/__idf_esp_hal_wdt.dir/esp32c3/mwdt_periph.c.obj\033[K
+[503/1230] Building C object esp-idf/esp_hal_ana_conv/CMakeFiles/__idf_esp_hal_ana_conv.dir/adc_hal_common.c.obj\033[K
+[504/1230] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp_image_format.c.obj\033[K
+[505/1230] Building C object esp-idf/esp_hal_ana_conv/CMakeFiles/__idf_esp_hal_ana_conv.dir/adc_hal.c.obj\033[K
+[506/1230] Linking C static library esp-idf/bootloader_support/libbootloader_support.a\033[K
+[507/1230] Building C object esp-idf/esp_bootloader_format/CMakeFiles/__idf_esp_bootloader_format.dir/esp_bootloader_desc.c.obj\033[K
+[508/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/x25519.c.obj\033[K
+[509/1230] Linking C static library esp-idf/esp_hal_ana_conv/libesp_hal_ana_conv.a\033[K
+[510/1230] Building C object esp-idf/esp_hal_wdt/CMakeFiles/__idf_esp_hal_wdt.dir/xt_wdt_hal.c.obj\033[K
+[511/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj\033[K
+[512/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesce.c.obj\033[K
+[513/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesni.c.obj\033[K
+[514/1230] Building C object esp-idf/esp_hal_wdt/CMakeFiles/__idf_esp_hal_wdt.dir/wdt_hal_iram.c.obj\033[K
+[515/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aria.c.obj\033[K
+[516/1230] Linking C static library esp-idf/esp_hal_wdt/libesp_hal_wdt.a\033[K
+[517/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m/p256-m.c.obj\033[K
+[518/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m_driver_entrypoints.c.obj\033[K
+[519/1230] Linking C static library esp-idf/esp_bootloader_format/libesp_bootloader_format.a\033[K
+[520/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/libeverest.a\033[K
+[521/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/libp256-m.a\033[K
+[522/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_mod_raw.c.obj\033[K
+[523/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_mod.c.obj\033[K
+[524/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/camellia.c.obj\033[K
+[525/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/block_cipher.c.obj\033[K
+[526/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/chacha20.c.obj\033[K
+[527/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/chacha20_neon.c.obj\033[K
+[528/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/chachapoly.c.obj\033[K
+[529/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ccm.c.obj\033[K
+[530/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/cipher_wrap.c.obj\033[K
+[531/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/cipher.c.obj\033[K
+[532/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/cmac.c.obj\033[K
+[533/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_core.c.obj\033[K
+[534/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecjpake.c.obj\033[K
+[535/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecdsa.c.obj\033[K
+[536/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecp_curves_new.c.obj\033[K
+[537/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ctr_drbg.c.obj\033[K
+[538/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aes.c.obj\033[K
+[539/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/entropy.c.obj\033[K
+[540/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/entropy_poll.c.obj\033[K
+[541/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum.c.obj\033[K
+[542/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/md5.c.obj\033[K
+[543/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/poly1305.c.obj\033[K
+[544/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/hmac_drbg.c.obj\033[K
+[545/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/gcm.c.obj\033[K
+[546/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecp_curves.c.obj\033[K
+[547/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_aead.c.obj\033[K
+[548/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_cipher.c.obj\033[K
+[549/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_ecp.c.obj\033[K
+[550/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_pake.c.obj\033[K
+[551/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecp.c.obj\033[K
+[552/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_hash.c.obj\033[K
+[553/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_ffdh.c.obj\033[K
+[554/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_mac.c.obj\033[K
+[555/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_xof.c.obj\033[K
+[556/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ripemd160.c.obj\033[K
+[557/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/rsa_alt_helpers.c.obj\033[K
+[558/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha1.c.obj\033[K
+[559/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_util_internal.c.obj\033[K
+[560/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_rsa.c.obj\033[K
+[561/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/psa_crypto_mldsa.c.obj\033[K
+[562/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/wrap_mldsa_native.c.obj\033[K
+[563/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/lmots.c.obj\033[K
+[564/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/lms.c.obj\033[K
+[565/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/nist_kw.c.obj\033[K
+[566/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha256.c.obj\033[K
+[567/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha3.c.obj\033[K
+[568/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha512.c.obj\033[K
+[569/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/md.c.obj\033[K
+[570/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk_ecc.c.obj\033[K
+[571/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk_wrap.c.obj\033[K
+[572/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk_rsa.c.obj\033[K
+[573/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/memory_buffer_alloc.c.obj\033[K
+[574/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/platform.c.obj\033[K
+[575/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/rsa.c.obj\033[K
+[576/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/platform_util.c.obj\033[K
+[577/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pkparse.c.obj\033[K
+[578/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk.c.obj\033[K
+[579/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/threading.c.obj\033[K
+[580/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/libmbed-builtin.a\033[K
+[581/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/libpqcp.a\033[K
+[582/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pkwrite.c.obj\033[K
+[583/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/extras/libextras.a\033[K
+[584/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/platform/libplatform.a\033[K
+[585/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/base64.c.obj\033[K
+[586/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/constant_time.c.obj\033[K
+[587/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/asn1write.c.obj\033[K
+[588/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/asn1parse.c.obj\033[K
+[589/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/oid.c.obj\033[K
+[590/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/pkcs5.c.obj\033[K
+[591/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_client.c.obj\033[K
+[592/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_random.c.obj\033[K
+[593/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/pem.c.obj\033[K
+[594/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/utilities/libutilities.a\033[K
+[595/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_its_file.c.obj\033[K
+[596/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_storage.c.obj\033[K
+[597/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/tf_psa_crypto_version.c.obj\033[K
+[598/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/tf_psa_crypto_config.c.obj\033[K
+[599/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_util.c.obj\033[K
+[600/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_slot_management.c.obj\033[K
+[601/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/aes/dma/esp_aes_gdma_impl.c.obj\033[K
+[602/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_driver_wrappers_no_static.c.obj\033[K
+[603/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/sha/core/esp_sha_gdma_impl.c.obj\033[K
+[604/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_crypto_storage/esp_psa_its.c.obj\033[K
+[605/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/crypto_shared_gdma/esp_crypto_shared_gdma.c.obj\033[K
+[606/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/esp_hardware.c.obj\033[K
+[607/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/aes/esp_aes_common.c.obj\033[K
+[608/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/aes/esp_aes_xts.c.obj\033[K
+[609/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/aes/dma/esp_aes_dma_core.c.obj\033[K
+[610/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/aes/esp_aes.c.obj\033[K
+[611/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_sha/psa_crypto_driver_esp_sha.c.obj\033[K
+[612/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_sha/core/psa_crypto_driver_esp_sha256.c.obj\033[K
+[613/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_sha/core/psa_crypto_driver_esp_sha512.c.obj\033[K
+[614/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/sha/esp_sha.c.obj\033[K
+[615/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/aes/esp_aes_gcm.c.obj\033[K
+[616/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_mac/psa_crypto_driver_esp_hmac_transparent.c.obj\033[K
+[617/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_sha/core/psa_crypto_driver_esp_sha1.c.obj\033[K
+[618/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_md/psa_crypto_driver_esp_md5.c.obj\033[K
+[619/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/sha/core/sha.c.obj\033[K
+[620/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_mac/psa_crypto_driver_esp_hmac_opaque.c.obj\033[K
+[621/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_rsa_ds/psa_crypto_driver_esp_rsa_ds_utilities.c.obj\033[K
+[622/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_rsa_ds/psa_crypto_driver_esp_rsa_ds.c.obj\033[K
+[623/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/esp_hmac_pbkdf2.c.obj\033[K
+[624/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/bignum/bignum_alt.c.obj\033[K
+[625/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/bignum/esp_bignum.c.obj\033[K
+[626/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_aes/psa_crypto_driver_esp_aes_gcm.c.obj\033[K
+[627/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_mac/psa_crypto_driver_esp_cmac.c.obj\033[K
+[628/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/debug.c.obj\033[K
+[629/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/mps_reader.c.obj\033[K
+[630/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/mps_trace.c.obj\033[K
+[631/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/psa_driver/esp_aes/psa_crypto_driver_esp_aes.c.obj\033[K
+[632/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_debug_helpers_generated.c.obj\033[K
+[633/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_cache.c.obj\033[K
+[634/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_cookie.c.obj\033[K
+[635/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_ciphersuites.c.obj\033[K
+[636/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_ticket.c.obj\033[K
+[637/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls12_server.c.obj\033[K
+[638/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_client.c.obj\033[K
+[639/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_keys.c.obj\033[K
+[640/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_server.c.obj\033[K
+[641/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_client.c.obj\033[K
+[642/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls12_client.c.obj\033[K
+[643/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/version.c.obj\033[K
+[644/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_generic.c.obj\033[K
+[645/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/timing.c.obj\033[K
+[646/1230] Building C object esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto.c.obj\033[K
+[647/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/version_features.c.obj\033[K
+[648/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/mbedtls_debug.c.obj\033[K
+[649/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/esp_platform_time.c.obj\033[K
+[650/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_msg.c.obj\033[K
+[651/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/esp_timing.c.obj\033[K
+[652/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/tf-psa-crypto/core/libtfpsacrypto.a\033[K
+[653/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/mbedtls_config.c.obj\033[K
+[654/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/esp_psa_crypto_init.c.obj\033[K
+[655/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/pkcs7.c.obj\033[K
+[656/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_create.c.obj\033[K
+[657/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls.c.obj\033[K
+[658/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_crl.c.obj\033[K
+[659/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/error.c.obj\033[K
+[660/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/data/cache/idf/frameworks/6.1.1/components/mbedtls/port/net_sockets.c.obj\033[K
+[661/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509write_crt.c.obj\033[K
+[662/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509write.c.obj\033[K
+[663/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509write_csr.c.obj\033[K
+[664/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/library/libmbedtls.a\033[K
+[665/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_csr.c.obj\033[K
+[666/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_oid.c.obj\033[K
+[667/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509.c.obj\033[K
+[668/1230] Building C object esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/port/esp_mem.c.obj\033[K
+[669/1230] Building C object esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/port/psa_crypto_storage/esp_psa_key_file.c.obj\033[K
+[670/1230] Building C object esp-idf/esp_driver_dma/CMakeFiles/__idf_esp_driver_dma.dir/src/esp_async_memcpy.c.obj\033[K
+[671/1230] Building C object esp-idf/esp_driver_dma/CMakeFiles/__idf_esp_driver_dma.dir/src/esp_dma_utils.c.obj\033[K
+[672/1230] Building C object esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/port/esp32c3/ext_mem_layout.c.obj\033[K
+[673/1230] Building C object esp-idf/esp_driver_dma/CMakeFiles/__idf_esp_driver_dma.dir/src/gdma_link.c.obj\033[K
+[674/1230] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_crt.c.obj\033[K
+[675/1230] Linking CXX static library esp-idf/mbedtls/mbedtls/library/libmbedx509.a\033[K
+[676/1230] Linking C static library esp-idf/mbedtls/libmbedtls.a\033[K
+[677/1230] Building C object esp-idf/esp_driver_dma/CMakeFiles/__idf_esp_driver_dma.dir/src/async_memcpy_gdma.c.obj\033[K
+[678/1230] Building C object esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/esp_cache_msync.c.obj\033[K
+[679/1230] Building C object esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_locks.c.obj\033[K
+[680/1230] Building C object esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/esp_cache_utils.c.obj\033[K
+[681/1230] Building C object esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/esp_mmu_map.c.obj\033[K
+[682/1230] Building C object esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_trace.c.obj\033[K
+[683/1230] Building C object esp-idf/esp_driver_dma/CMakeFiles/__idf_esp_driver_dma.dir/src/gdma.c.obj\033[K
+[684/1230] Building C object esp-idf/esp_hal_uart/CMakeFiles/__idf_esp_hal_uart.dir/esp32c3/uart_periph.c.obj\033[K
+[685/1230] Linking C static library esp-idf/esp_driver_dma/libesp_driver_dma.a\033[K
+[686/1230] Building C object esp-idf/esp_hal_uart/CMakeFiles/__idf_esp_hal_uart.dir/uart_hal_iram.c.obj\033[K
+[687/1230] Linking C static library esp-idf/esp_mm/libesp_mm.a\033[K
+[688/1230] Building C object esp-idf/esp_hal_uart/CMakeFiles/__idf_esp_hal_uart.dir/uhci_hal.c.obj\033[K
+[689/1230] Building C object esp-idf/esp_hal_uart/CMakeFiles/__idf_esp_hal_uart.dir/uart_hal.c.obj\033[K
+[690/1230] Building C object esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_impl.c.obj\033[K
+[691/1230] Linking C static library esp-idf/esp_pm/libesp_pm.a\033[K
+[692/1230] Linking C static library esp-idf/esp_hal_uart/libesp_hal_uart.a\033[K
+[693/1230] Building C object esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/gpio_glitch_filter_ops.c.obj\033[K
+[694/1230] Building C object esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/rtc_io.c.obj\033[K
+[695/1230] Building C object esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/gpio_pin_glitch_filter.c.obj\033[K
+[696/1230] Building C object esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/init.c.obj\033[K
+[697/1230] Building C object esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_hmac.c.obj\033[K
+[698/1230] Building C object esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_crypto_lock.c.obj\033[K
+[699/1230] Building C object esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp32c3/esp_crypto_clk.c.obj\033[K
+[700/1230] Building C object esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_ds.c.obj\033[K
+[701/1230] Building C object esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_crypto_periph_clk.c.obj\033[K
+[702/1230] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_init.c.obj\033[K
+[703/1230] Building C object esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/dedic_gpio.c.obj\033[K
+[704/1230] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/system_time.c.obj\033[K
+[705/1230] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/ets_timer_legacy.c.obj\033[K
+[706/1230] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_impl_common.c.obj\033[K
+[707/1230] Building C object esp-idf/esp_hal_timg/CMakeFiles/__idf_esp_hal_timg.dir/timer_hal.c.obj\033[K
+[708/1230] Building C object esp-idf/esp_hal_systimer/CMakeFiles/__idf_esp_hal_systimer.dir/systimer_hal.c.obj\033[K
+[709/1230] Building C object esp-idf/esp_hal_timg/CMakeFiles/__idf_esp_hal_timg.dir/esp32c3/timer_periph.c.obj\033[K
+[710/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_table.c.obj\033[K
+[711/1230] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_impl_systimer.c.obj\033[K
+[712/1230] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer.c.obj\033[K
+[713/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_fields.c.obj\033[K
+[714/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_rtc_calib.c.obj\033[K
+[715/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_utility.c.obj\033[K
+[716/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_fields.c.obj\033[K
+[717/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_startup.c.obj\033[K
+[718/1230] Building C object esp-idf/esp_app_format/CMakeFiles/__idf_esp_app_format.dir/esp_app_desc.c.obj\033[K
+[719/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/efuse_controller/keys/with_key_purposes/esp_efuse_api_key.c.obj\033[K
+[720/1230] Building C object esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/gpio.c.obj\033[K
+[721/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_api.c.obj\033[K
+[722/1230] Linking C static library esp-idf/esp_driver_gpio/libesp_driver_gpio.a\033[K
+[723/1230] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_utility.c.obj\033[K
+[724/1230] Linking C static library esp-idf/esp_security/libesp_security.a\033[K
+[725/1230] Linking C static library esp-idf/esp_timer/libesp_timer.a\033[K
+[726/1230] Linking C static library esp-idf/esp_hal_systimer/libesp_hal_systimer.a\033[K
+[727/1230] Building C object esp-idf/esp_hal_security/CMakeFiles/__idf_esp_hal_security.dir/mpi_hal.c.obj\033[K
+[728/1230] Building C object esp-idf/esp_partition/CMakeFiles/__idf_esp_partition.dir/partition_target.c.obj\033[K
+[729/1230] Linking C static library esp-idf/esp_hal_timg/libesp_hal_timg.a\033[K
+[730/1230] Linking C static library esp-idf/efuse/libefuse.a\033[K
+[731/1230] Linking C static library esp-idf/esp_app_format/libesp_app_format.a\033[K
+[732/1230] Building C object esp-idf/esp_hal_security/CMakeFiles/__idf_esp_hal_security.dir/sha_hal.c.obj\033[K
+[733/1230] Building C object esp-idf/esp_hal_security/CMakeFiles/__idf_esp_hal_security.dir/aes_hal.c.obj\033[K
+[734/1230] Building C object esp-idf/esp_hal_security/CMakeFiles/__idf_esp_hal_security.dir/ds_hal.c.obj\033[K
+[735/1230] Building C object esp-idf/esp_hal_security/CMakeFiles/__idf_esp_hal_security.dir/hmac_hal.c.obj\033[K
+[736/1230] Building C object esp-idf/esp_hal_mspi/CMakeFiles/__idf_esp_hal_mspi.dir/spi_flash_encrypt_hal_iram.c.obj\033[K
+[737/1230] Building C object esp-idf/esp_partition/CMakeFiles/__idf_esp_partition.dir/partition.c.obj\033[K
+[738/1230] Building C object esp-idf/esp_hal_mspi/CMakeFiles/__idf_esp_hal_mspi.dir/esp32c3/mspi_periph.c.obj\033[K
+[739/1230] Linking C static library esp-idf/esp_partition/libesp_partition.a\033[K
+[740/1230] Building C object esp-idf/esp_hal_mspi/CMakeFiles/__idf_esp_hal_mspi.dir/spi_flash_hal.c.obj\033[K
+[741/1230] Linking C static library esp-idf/esp_hal_security/libesp_hal_security.a\033[K
+[742/1230] Building C object esp-idf/esp_hal_gpspi/CMakeFiles/__idf_esp_hal_gpspi.dir/esp32c3/spi_periph.c.obj\033[K
+[743/1230] Building C object esp-idf/esp_hal_clock/CMakeFiles/__idf_esp_hal_clock.dir/esp32c3/clk_tree_hal.c.obj\033[K
+[744/1230] Building C object esp-idf/esp_hal_mspi/CMakeFiles/__idf_esp_hal_mspi.dir/spi_flash_hal_gpspi.c.obj\033[K
+[745/1230] Building C object esp-idf/esp_hal_gpspi/CMakeFiles/__idf_esp_hal_gpspi.dir/spi_hal.c.obj\033[K
+[746/1230] Building C object esp-idf/esp_hal_gpspi/CMakeFiles/__idf_esp_hal_gpspi.dir/spi_slave_hal.c.obj\033[K
+[747/1230] Building C object esp-idf/esp_hal_mspi/CMakeFiles/__idf_esp_hal_mspi.dir/spi_flash_hal_iram.c.obj\033[K
+[748/1230] Building C object esp-idf/esp_hal_dma/CMakeFiles/__idf_esp_hal_dma.dir/gdma_hal_top.c.obj\033[K
+[749/1230] Linking C static library esp-idf/esp_hal_mspi/libesp_hal_mspi.a\033[K
+[750/1230] Building C object esp-idf/esp_hal_dma/CMakeFiles/__idf_esp_hal_dma.dir/esp32c3/gdma_periph.c.obj\033[K
+[751/1230] Linking C static library esp-idf/esp_hal_clock/libesp_hal_clock.a\033[K
+[752/1230] Building C object esp-idf/esp_hal_gpspi/CMakeFiles/__idf_esp_hal_gpspi.dir/spi_slave_hal_iram.c.obj\033[K
+[753/1230] Building C object esp-idf/esp_stdio/CMakeFiles/__idf_esp_stdio.dir/stdio_simple.c.obj\033[K
+[754/1230] Building C object esp-idf/esp_stdio/CMakeFiles/__idf_esp_stdio.dir/stdio_port.c.obj\033[K
+[755/1230] Building C object esp-idf/esp_stdio/CMakeFiles/__idf_esp_stdio.dir/stdio_syscalls_simple.c.obj\033[K
+[756/1230] Building C object esp-idf/esp_hal_dma/CMakeFiles/__idf_esp_hal_dma.dir/gdma_hal_ahb_v1.c.obj\033[K
+[757/1230] Building C object esp-idf/riscv/CMakeFiles/__idf_riscv.dir/instruction_decode.c.obj\033[K
+[758/1230] Building C object esp-idf/esp_hal_gpspi/CMakeFiles/__idf_esp_hal_gpspi.dir/spi_hal_iram.c.obj\033[K
+[759/1230] Building C object esp-idf/esp_hal_gpspi/CMakeFiles/__idf_esp_hal_gpspi.dir/spi_slave_hd_hal.c.obj\033[K
+[760/1230] Building ASM object esp-idf/riscv/CMakeFiles/__idf_riscv.dir/vectors.S.obj\033[K
+[761/1230] Linking C static library esp-idf/esp_hal_gpspi/libesp_hal_gpspi.a\033[K
+[762/1230] Building C object esp-idf/riscv/CMakeFiles/__idf_riscv.dir/rv_utils.c.obj\033[K
+[763/1230] Linking C static library esp-idf/esp_hal_dma/libesp_hal_dma.a\033[K
+[764/1230] Building ASM object esp-idf/riscv/CMakeFiles/__idf_riscv.dir/vectors_intc.S.obj\033[K
+[765/1230] Building C object esp-idf/riscv/CMakeFiles/__idf_riscv.dir/interrupt.c.obj\033[K
+[766/1230] Building C object esp-idf/riscv/CMakeFiles/__idf_riscv.dir/interrupt_intc.c.obj\033[K
+[767/1230] Building C object esp-idf/esp_stdio/CMakeFiles/__idf_esp_stdio.dir/stdio_vfs.c.obj\033[K
+[768/1230] Linking C static library esp-idf/esp_stdio/libesp_stdio.a\033[K
+[769/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_init.c.obj\033[K
+[770/1230] Linking C static library esp-idf/riscv/libriscv.a\033[K
+[771/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sd_pwr_ctrl/sd_pwr_ctrl.c.obj\033[K
+[772/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_blockdev.c.obj\033[K
+[773/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_mmc.c.obj\033[K
+[774/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_common.c.obj\033[K
+[775/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_sd.c.obj\033[K
+[776/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_cmd.c.obj\033[K
+[777/1230] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_io.c.obj\033[K
+[778/1230] Linking C static library esp-idf/sdmmc/libsdmmc.a\033[K
+[779/1230] Building C object esp-idf/esp_driver_sd_intf/CMakeFiles/__idf_esp_driver_sd_intf.dir/sd_host.c.obj\033[K
+[780/1230] Building C object esp-idf/esp_hal_i2c/CMakeFiles/__idf_esp_hal_i2c.dir/i2c_hal.c.obj\033[K
+[781/1230] Building C object esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_common.c.obj\033[K
+[782/1230] Building C object esp-idf/esp_hal_i2c/CMakeFiles/__idf_esp_hal_i2c.dir/esp32c3/i2c_periph.c.obj\033[K
+[783/1230] Building C object esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_slave_hd.c.obj\033[K
+[784/1230] Building C object esp-idf/esp_hal_i2c/CMakeFiles/__idf_esp_hal_i2c.dir/i2c_hal_iram.c.obj\033[K
+[785/1230] Building C object esp-idf/esp_hal_i2s/CMakeFiles/__idf_esp_hal_i2s.dir/esp32c3/i2s_periph.c.obj\033[K
+[786/1230] Building C object esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_slave.c.obj\033[K
+[787/1230] Building C object esp-idf/esp_hal_ledc/CMakeFiles/__idf_esp_hal_ledc.dir/ledc_hal.c.obj\033[K
+[788/1230] Building C object esp-idf/esp_hal_ledc/CMakeFiles/__idf_esp_hal_ledc.dir/ledc_hal_iram.c.obj\033[K
+[789/1230] Building C object esp-idf/esp_hal_ledc/CMakeFiles/__idf_esp_hal_ledc.dir/esp32c3/ledc_periph.c.obj\033[K
+[790/1230] Building C object esp-idf/esp_hal_rmt/CMakeFiles/__idf_esp_hal_rmt.dir/rmt_hal.c.obj\033[K
+[791/1230] Building C object esp-idf/esp_hal_twai/CMakeFiles/__idf_esp_hal_twai.dir/esp32c3/twai_periph.c.obj\033[K
+[792/1230] Building C object esp-idf/esp_hal_rmt/CMakeFiles/__idf_esp_hal_rmt.dir/esp32c3/rmt_periph.c.obj\033[K
+[793/1230] Building C object esp-idf/esp_hal_i2s/CMakeFiles/__idf_esp_hal_i2s.dir/i2s_hal.c.obj\033[K
+[794/1230] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/esp_eth_netif_glue.c.obj\033[K
+[795/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/Partition.cpp.obj\033[K
+[796/1230] Building C object esp-idf/esp_hal_twai/CMakeFiles/__idf_esp_hal_twai.dir/twai_hal_v1.c.obj\033[K
+[797/1230] Building C object esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_master.c.obj\033[K
+[798/1230] Linking C static library esp-idf/esp_driver_spi/libesp_driver_spi.a\033[K
+[799/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/BDL_Access.cpp.obj\033[K
+[800/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/SPI_Flash.cpp.obj\033[K
+[801/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/crc32.cpp.obj\033[K
+[802/1230] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/esp_eth.c.obj\033[K
+[803/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/WL_Ext_Perf.cpp.obj\033[K
+[804/1230] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/phy/esp_eth_phy_802_3.c.obj\033[K
+[805/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/WL_Ext_Safe.cpp.obj\033[K
+[806/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/wear_levelling.cpp.obj\033[K
+[807/1230] Building C object esp-idf/esp_driver_sdspi/CMakeFiles/__idf_esp_driver_sdspi.dir/src/sdspi_crc.c.obj\033[K
+[808/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/wl_blockdev.cpp.obj\033[K
+[809/1230] Linking C static library esp-idf/esp_driver_sd_intf/libesp_driver_sd_intf.a\033[K
+[810/1230] Building C object esp-idf/esp_driver_sdspi/CMakeFiles/__idf_esp_driver_sdspi.dir/src/sdspi_transaction.c.obj\033[K
+[811/1230] Linking C static library esp-idf/esp_hal_i2c/libesp_hal_i2c.a\033[K
+[812/1230] Linking C static library esp-idf/esp_hal_i2s/libesp_hal_i2s.a\033[K
+[813/1230] Linking C static library esp-idf/esp_hal_ledc/libesp_hal_ledc.a\033[K
+[814/1230] Linking C static library esp-idf/esp_hal_rmt/libesp_hal_rmt.a\033[K
+[815/1230] Linking C static library esp-idf/esp_hal_twai/libesp_hal_twai.a\033[K
+[816/1230] Building C object esp-idf/esp_driver_gptimer/CMakeFiles/__idf_esp_driver_gptimer.dir/src/gptimer_common.c.obj\033[K
+[817/1230] Building C object esp-idf/esp_driver_gptimer/CMakeFiles/__idf_esp_driver_gptimer.dir/src/gptimer.c.obj\033[K
+[818/1230] Building C object esp-idf/esp_driver_sdspi/CMakeFiles/__idf_esp_driver_sdspi.dir/src/sdspi_host.c.obj\033[K
+[819/1230] Building C object esp-idf/esp_driver_tsens/CMakeFiles/__idf_esp_driver_tsens.dir/src/temperature_sensor.c.obj\033[K
+[820/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c.obj\033[K
+[821/1230] Building CXX object esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/WL_Flash.cpp.obj\033[K
+[822/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_core/salsa/ref/core_salsa_ref.c.obj\033[K
+[823/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_hash/crypto_hash.c.obj\033[K
+[824/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_hash/sha256/hash_sha256.c.obj\033[K
+[825/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c.obj\033[K
+[826/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c.obj\033[K
+[827/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c.obj\033[K
+[828/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c.obj\033[K
+[829/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c.obj\033[K
+[830/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_sign/ed25519/ref10/open.c.obj\033[K
+[831/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_onetimeauth/poly1305/donna/poly1305_donna.c.obj\033[K
+[832/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_scalarmult/curve25519/ref10/x25519_ref10.c.obj\033[K
+[833/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c.obj\033[K
+[834/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/crypto_stream.c.obj\033[K
+[835/1230] Building ASM object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/salsa20/xmm6/salsa20_xmm6-asm.S.obj\033[K
+[836/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/chacha20/ref/chacha20_ref.c.obj\033[K
+[837/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/salsa20/xmm6/salsa20_xmm6.c.obj\033[K
+[838/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/salsa20/ref/salsa20_ref.c.obj\033[K
+[839/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c.obj\033[K
+[840/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/salsa20/xmm6int/salsa20_xmm6int-sse2.c.obj\033[K
+[841/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_stream/salsa20/xmm6int/salsa20_xmm6int-avx2.c.obj\033[K
+[842/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_verify/verify.c.obj\033[K
+[843/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c.obj\033[K
+[844/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/randombytes/randombytes.c.obj\033[K
+[845/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/randombytes/internal/randombytes_internal_random.c.obj\033[K
+[846/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/sodium/core.c.obj\033[K
+[847/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/randombytes/sysrandom/randombytes_sysrandom.c.obj\033[K
+[848/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/sodium/runtime.c.obj\033[K
+[849/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/port/ed25519_ref10_hinit.c.obj\033[K
+[850/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/port/version.c.obj\033[K
+[851/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/sodium/utils.c.obj\033[K
+[852/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/sodium/codecs.c.obj\033[K
+[853/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_common.c.obj\033[K
+[854/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_cali.c.obj\033[K
+[855/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_oneshot.c.obj\033[K
+[856/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_cali_curve_fitting.c.obj\033[K
+[857/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_continuous.c.obj\033[K
+[858/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/gdma/adc_dma.c.obj\033[K
+[859/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/port/x25519_m15.c.obj\033[K
+[860/1230] Linking C static library esp-idf/esp_eth/libesp_eth.a\033[K
+[861/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_monitor.c.obj\033[K
+[862/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/esp32c3/curve_fitting_coefficients.c.obj\033[K
+[863/1230] Building C object esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_filter.c.obj\033[K
+[864/1230] Building C object esp-idf/esp_driver_i2c/CMakeFiles/__idf_esp_driver_i2c.dir/i2c_common.c.obj\033[K
+[865/1230] Building C object esp-idf/esp_driver_i2c/CMakeFiles/__idf_esp_driver_i2c.dir/i2c_slave.c.obj\033[K
+[866/1230] Building C object esp-idf/driver/CMakeFiles/__idf_driver.dir/i2c/i2c.c.obj\033[K
+[867/1230] Building C object esp-idf/driver/CMakeFiles/__idf_driver.dir/twai/twai.c.obj\033[K
+[868/1230] Building C object esp-idf/esp_driver_i2c/CMakeFiles/__idf_esp_driver_i2c.dir/i2c_master.c.obj\033[K
+[869/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder.c.obj\033[K
+[870/1230] Building C object esp-idf/esp_driver_sdm/CMakeFiles/__idf_esp_driver_sdm.dir/src/sdm.c.obj\033[K
+[871/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_common.c.obj\033[K
+[872/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_copy.c.obj\033[K
+[873/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_bytes.c.obj\033[K
+[874/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_simple.c.obj\033[K
+[875/1230] Building C object esp-idf/esp_driver_ledc/CMakeFiles/__idf_esp_driver_ledc.dir/src/ledc.c.obj\033[K
+[876/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_rx.c.obj\033[K
+[877/1230] Building C object esp-idf/esphome__libsodium/CMakeFiles/__idf_esphome__libsodium.dir/libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c.obj\033[K
+[878/1230] Building C object esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_tx.c.obj\033[K
+[879/1230] Building C object esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_std.c.obj\033[K
+[880/1230] Building C object esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_pdm.c.obj\033[K
+[881/1230] Building C object esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_platform.c.obj\033[K
+[882/1230] Building C object esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_common.c.obj\033[K
+[883/1230] Building C object esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_tdm.c.obj\033[K
+[884/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_debug.c.obj\033[K
+[885/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_utils.c.obj\033[K
+[886/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_netif.c.obj\033[K
+[887/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_receive.c.obj\033[K
+[888/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_service.c.obj\033[K
+[889/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_mem_caps.c.obj\033[K
+[890/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_pcb.c.obj\033[K
+[891/1230] Linking C static library esp-idf/wear_levelling/libwear_levelling.a\033[K
+[892/1230] Linking C static library esp-idf/esp_driver_sdspi/libesp_driver_sdspi.a\033[K
+[893/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_networking_lwip.c.obj\033[K
+[894/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_wl.c.obj\033[K
+[895/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio.c.obj\033[K
+[896/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_querier.c.obj\033[K
+[897/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_rawflash.c.obj\033[K
+[898/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/port/freertos/ffsystem.c.obj\033[K
+[899/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_bdl.c.obj\033[K
+[900/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/src/ffunicode.c.obj\033[K
+[901/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_sdmmc.c.obj\033[K
+[902/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_responder.c.obj\033[K
+[903/1230] Building C object esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_send.c.obj\033[K
+[904/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat_spiflash.c.obj\033[K
+[905/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat.c.obj\033[K
+[906/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat_sdmmc.c.obj\033[K
+[907/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs_api.c.obj\033[K
+[908/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat_bdl.c.obj\033[K
+[909/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_cache.c.obj\033[K
+[910/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_gc.c.obj\033[K
+[911/1230] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hidd.c.obj\033[K
+[912/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/esp_spiffs.c.obj\033[K
+[913/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_check.c.obj\033[K
+[914/1230] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/src/ff.c.obj\033[K
+[915/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/commands.c.obj\033[K
+[916/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_hydrogen.c.obj\033[K
+[917/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/esp_console_common.c.obj\033[K
+[918/1230] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hid_common.c.obj\033[K
+[919/1230] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hidh.c.obj\033[K
+[920/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/split_argv.c.obj\033[K
+[921/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_cmd.c.obj\033[K
+[922/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/esp_console_repl_chip.c.obj\033[K
+[923/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_dbl.c.obj\033[K
+[924/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_date.c.obj\033[K
+[925/1230] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_nucleus.c.obj\033[K
+[926/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_dstr.c.obj\033[K
+[927/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_end.c.obj\033[K
+[928/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_file.c.obj\033[K
+[929/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/linenoise/linenoise.c.obj\033[K
+[930/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_int.c.obj\033[K
+[931/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_rem.c.obj\033[K
+[932/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_str.c.obj\033[K
+[933/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_lit.c.obj\033[K
+[934/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_hashtable.c.obj\033[K
+[935/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_utils.c.obj\033[K
+[936/1230] Building C object esp-idf/espressif__dm9051/CMakeFiles/__idf_espressif__dm9051.dir/src/esp_eth_phy_dm9051.c.obj\033[K
+[937/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_rex.c.obj\033[K
+[938/1230] Building C object esp-idf/espressif__dm9051/CMakeFiles/__idf_espressif__dm9051.dir/src/esp_eth_mac_dm9051.c.obj\033[K
+[939/1230] Building C object esp-idf/espressif__cjson/CMakeFiles/__idf_espressif__cjson.dir/cJSON/cJSON_Utils.c.obj\033[K
+[940/1230] Building C object esp-idf/espressif__ksz8851snl/CMakeFiles/__idf_espressif__ksz8851snl.dir/src/esp_eth_mac_ksz8851snl.c.obj\033[K
+[941/1230] Building C object esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/argtable3.c.obj\033[K
+[942/1230] Building C object esp-idf/espressif__ksz8851snl/CMakeFiles/__idf_espressif__ksz8851snl.dir/src/esp_eth_phy_ksz8851snl.c.obj\033[K
+[943/1230] Linking C static library esp-idf/esp_driver_gptimer/libesp_driver_gptimer.a\033[K
+[944/1230] Linking C static library esp-idf/esp_driver_tsens/libesp_driver_tsens.a\033[K
+[945/1230] Building C object esp-idf/espressif__w5500/CMakeFiles/__idf_espressif__w5500.dir/src/esp_eth_phy_w5500.c.obj\033[K
+[946/1230] Linking C static library esp-idf/esphome__libsodium/libesphome__libsodium.a\033[K
+[947/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/openssl/cipher-aesgcm.c.obj\033[K
+[948/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/ref/cipher-aesgcm.c.obj\033[K
+[949/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/ref/cipher-chachapoly.c.obj\033[K
+[950/1230] Building C object esp-idf/esp_blockdev_util/CMakeFiles/__idf_esp_blockdev_util.dir/memory.c.obj\033[K
+[951/1230] Building C object esp-idf/esp_blockdev_util/CMakeFiles/__idf_esp_blockdev_util.dir/generic_partition.c.obj\033[K
+[952/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/ref/dh-curve25519.c.obj\033[K
+[953/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/ref/hash-blake2b.c.obj\033[K
+[954/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/ref/hash-blake2s.c.obj\033[K
+[955/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/ref/hash-sha256.c.obj\033[K
+[956/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/sodium/cipher-aesgcm.c.obj\033[K
+[957/1230] Building C object esp-idf/espressif__cjson/CMakeFiles/__idf_espressif__cjson.dir/cJSON/cJSON.c.obj\033[K
+[958/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/sodium/hash-blake2b.c.obj\033[K
+[959/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/aes/rijndael-alg-fst.c.obj\033[K
+[960/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/blake2/blake2b.c.obj\033[K
+[961/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/sodium/cipher-chachapoly.c.obj\033[K
+[962/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/blake2/blake2s.c.obj\033[K
+[963/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/sodium/dh-curve25519.c.obj\033[K
+[964/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/chacha/chacha.c.obj\033[K
+[965/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/backend/sodium/hash-sha256.c.obj\033[K
+[966/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/donna/curve25519-donna-c64.c.obj\033[K
+[967/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/donna/curve25519-donna.c.obj\033[K
+[968/1230] Building C object esp-idf/espressif__w5500/CMakeFiles/__idf_espressif__w5500.dir/src/esp_eth_mac_w5500.c.obj\033[K
+[969/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/x25519/x25519.c.obj\033[K
+[970/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/sha2/sha256.c.obj\033[K
+[971/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/sha2/sha512.c.obj\033[K
+[972/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/crypto/donna/poly1305-donna.c.obj\033[K
+[973/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/errors.c.obj\033[K
+[974/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/internal.c.obj\033[K
+[975/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/cipherstate.c.obj\033[K
+[976/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/patterns-single.c.obj\033[K
+[977/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/patterns.c.obj\033[K
+[978/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/names-single.c.obj\033[K
+[979/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/rand_os.c.obj\033[K
+[980/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/dhstate.c.obj\033[K
+[981/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/hashstate.c.obj\033[K
+[982/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/rand_sodium.c.obj\033[K
+[983/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/names.c.obj\033[K
+[984/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/signstate.c.obj\033[K
+[985/1230] Linking C static library esp-idf/esp_adc/libesp_adc.a\033[K
+[986/1230] Linking C static library esp-idf/driver/libdriver.a\033[K
+[987/1230] Linking C static library esp-idf/esp_driver_ledc/libesp_driver_ledc.a\033[K
+[988/1230] Linking C static library esp-idf/esp_driver_i2c/libesp_driver_i2c.a\033[K
+[989/1230] Linking C static library esp-idf/esp_driver_sdm/libesp_driver_sdm.a\033[K
+[990/1230] Linking C static library esp-idf/esp_driver_i2s/libesp_driver_i2s.a\033[K
+[991/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/util.c.obj\033[K
+[992/1230] Linking C static library esp-idf/esp_driver_rmt/libesp_driver_rmt.a\033[K
+[993/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/randstate.c.obj\033[K
+[994/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/handshakestate.c.obj\033[K
+[995/1230] Linking C static library esp-idf/esp_hid/libesp_hid.a\033[K
+[996/1230] Linking C static library esp-idf/fatfs/libfatfs.a\033[K
+[997/1230] Linking C static library esp-idf/spiffs/libspiffs.a\033[K
+[998/1230] Linking C static library esp-idf/espressif__mdns/libespressif__mdns.a\033[K
+[999/1230] Linking C static library esp-idf/espressif__cjson/libespressif__cjson.a\033[K
+[1000/1230] Linking C static library esp-idf/espressif__dm9051/libespressif__dm9051.a\033[K
+[1001/1230] Linking C static library esp-idf/espressif__ksz8851snl/libespressif__ksz8851snl.a\033[K
+[1002/1230] Linking C static library esp-idf/console/libconsole.a\033[K
+[1003/1230] Linking C static library esp-idf/espressif__w5500/libespressif__w5500.a\033[K
+[1004/1230] Building C object esp-idf/esphome__noise-c/CMakeFiles/__idf_esphome__noise-c.dir/src/protocol/symmetricstate.c.obj\033[K
+[1005/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/BTStatus.cpp.obj\033[K
+[1006/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/ColorFormat.c.obj\033[K
+[1007/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/BTAddress.cpp.obj\033[K
+[1008/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-bt.c.obj\033[K
+[1009/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-dac.c.obj\033[K
+[1010/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/cbuf.cpp.obj\033[K
+[1011/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-cpu.c.obj\033[K
+[1012/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-hosted.c.obj\033[K
+[1013/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-i2c.c.obj\033[K
+[1014/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-gpio.c.obj\033[K
+[1015/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-adc.c.obj\033[K
+[1016/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-log-wrapper.c.obj\033[K
+[1017/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-i2c-ng.c.obj\033[K
+[1018/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-ledc.c.obj\033[K
+[1019/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-matrix.c.obj\033[K
+[1020/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/base64.cpp.obj\033[K
+[1021/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-i2c-slave.c.obj\033[K
+[1022/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-ldo.c.obj\033[K
+[1023/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-misc.c.obj\033[K
+[1024/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-psram.c.obj\033[K
+[1025/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-rgb-led.c.obj\033[K
+[1026/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-sigmadelta.c.obj\033[K
+[1027/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-periman.c.obj\033[K
+[1028/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/chip-debug-report.cpp.obj\033[K
+[1029/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-tinyusb.c.obj\033[K
+[1030/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-touch.c.obj\033[K
+[1031/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-touch-ng.c.obj\033[K
+[1032/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-time.c.obj\033[K
+[1033/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-timer.c.obj\033[K
+[1034/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/freertos_stats.cpp.obj\033[K
+[1035/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-rmt.c.obj\033[K
+[1036/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/HashBuilder.cpp.obj\033[K
+[1037/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-spi.c.obj\033[K
+[1038/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/FunctionalInterrupt.cpp.obj\033[K
+[1039/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/HEXBuilder.cpp.obj\033[K
+[1040/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/idf_openthread_mpool_wrapper.c.obj\033[K
+[1041/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/libb64/cencode.c.obj\033[K
+[1042/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/Esp.cpp.obj\033[K
+[1043/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/libb64/cdecode.c.obj\033[K
+[1044/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/HardwareSerial.cpp.obj\033[K
+[1045/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/IPAddress.cpp.obj\033[K
+[1046/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/MD5Builder.cpp.obj\033[K
+[1047/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/stdlib_noniso.c.obj\033[K
+[1048/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/esp32-hal-uart.c.obj\033[K
+[1049/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/StringUtils.cpp.obj\033[K
+[1050/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/main.cpp.obj\033[K
+[1051/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/Print.cpp.obj\033[K
+[1052/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/MacAddress.cpp.obj\033[K
+[1053/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/USB.cpp.obj\033[K
+[1054/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/USBHost.cpp.obj\033[K
+[1055/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/USBCDC.cpp.obj\033[K
+[1056/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/USBMSC.cpp.obj\033[K
+[1057/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/FirmwareMSC.cpp.obj\033[K
+[1058/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/firmware_msc_fat.c.obj\033[K
+[1059/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/wiring_pulse.c.obj\033[K
+[1060/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/StreamString.cpp.obj\033[K
+[1061/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/Stream.cpp.obj\033[K
+[1062/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/BLE.bluedroid.cpp.obj\033[K
+[1063/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/WMath.cpp.obj\033[K
+[1064/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/Tone.cpp.obj\033[K
+[1065/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/BLE.cpp.obj\033[K
+[1066/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/BLE.nimble.cpp.obj\033[K
+[1067/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/advertising/BLEAdvertising.bluedroid.cpp.obj\033[K
+[1068/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/advertising/BLEAdvertisementData.cpp.obj\033[K
+[1069/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/wiring_shift.c.obj\033[K
+[1070/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/advertising/BLEAdvertising.cpp.obj\033[K
+[1071/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/advertising/BLEEddystone.cpp.obj\033[K
+[1072/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/advertising/BLEAdvertising.nimble.cpp.obj\033[K
+[1073/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/advertising/BLEBeacon.cpp.obj\033[K
+[1074/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/client/BLEClient.bluedroid.cpp.obj\033[K
+[1075/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/core/BLEAddressUtil.bluedroid.cpp.obj\033[K
+[1076/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/client/BLEClient.nimble.cpp.obj\033[K
+[1077/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/client/BLEClientImpl.cpp.obj\033[K
+[1078/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/core/BLEAddressUtil.nimble.cpp.obj\033[K
+[1079/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/core/BLESync.cpp.obj\033[K
+[1080/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/core/BLEValidationHooks.cpp.obj\033[K
+[1081/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/client/BLEClient.cpp.obj\033[K
+[1082/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLECharacteristic.cpp.obj\033[K
+[1083/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLEDescriptor.cpp.obj\033[K
+[1084/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLECharacteristicValidation.cpp.obj\033[K
+[1085/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLEGattAttributes.bluedroid.cpp.obj\033[K
+[1086/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLEGattAttributes.nimble.cpp.obj\033[K
+[1087/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLEGattDatabase.nimble.cpp.obj\033[K
+[1088/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/hid/BLEHIDDevice.cpp.obj\033[K
+[1089/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/iso/BLEIso.bluedroid.cpp.obj\033[K
+[1090/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/gatt/BLEService.cpp.obj\033[K
+[1091/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/iso/BLEIso.cpp.obj\033[K
+[1092/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/iso/BLEIso.nimble.cpp.obj\033[K
+[1093/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/l2cap/BLEL2CAP.cpp.obj\033[K
+[1094/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/l2cap/BLEL2CAP.nimble.cpp.obj\033[K
+[1095/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/remote/BLERemoteDescriptor.cpp.obj\033[K
+[1096/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/remote/BLERemoteGatt.bluedroid.cpp.obj\033[K
+[1097/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/remote/BLERemoteCharacteristic.cpp.obj\033[K
+[1098/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/remote/BLERemoteGatt.nimble.cpp.obj\033[K
+[1099/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/remote/BLERemoteService.cpp.obj\033[K
+[1100/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/scan/BLEScan.bluedroid.cpp.obj\033[K
+[1101/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/scan/BLEAdvertisedDevice.cpp.obj\033[K
+[1102/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/scan/BLEAdvertisedDeviceImpl.cpp.obj\033[K
+[1103/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/scan/BLEScan.cpp.obj\033[K
+[1104/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/scan/BLEScan.nimble.cpp.obj\033[K
+[1105/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/security/BLESecurity.cpp.obj\033[K
+[1106/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/security/BLESecurity.bluedroid.cpp.obj\033[K
+[1107/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/security/BLESecurityImpl.cpp.obj\033[K
+[1108/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/security/BLESecurity.nimble.cpp.obj\033[K
+[1109/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/server/BLEServer.cpp.obj\033[K
+[1110/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/server/BLEServer.bluedroid.cpp.obj\033[K
+[1111/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/server/BLEServer.nimble.cpp.obj\033[K
+[1112/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/stream/BLEStreamClient.cpp.obj\033[K
+[1113/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/server/BLEServerImpl.cpp.obj\033[K
+[1114/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/stream/BLEStream.cpp.obj\033[K
+[1115/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/stream/BLEStreamServer.cpp.obj\033[K
+[1116/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEAdvTypes.cpp.obj\033[K
+[1117/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEConnInfo.bluedroid.cpp.obj\033[K
+[1118/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEConnInfo.cpp.obj\033[K
+[1119/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEConnInfo.nimble.cpp.obj\033[K
+[1120/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEUUID.bluedroid.cpp.obj\033[K
+[1121/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudio.bluedroid.cpp.obj\033[K
+[1122/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEUUID.cpp.obj\033[K
+[1123/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLE/src/types/BLEUUID.nimble.cpp.obj\033[K
+[1124/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudio.nimble.cpp.obj\033[K
+[1125/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudio.cpp.obj\033[K
+[1126/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioAuracast.cpp.obj\033[K
+[1127/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioBroadcastAssistant.cpp.obj\033[K
+[1128/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioBroadcastSink.cpp.obj\033[K
+[1129/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioBroadcastSource.cpp.obj\033[K
+[1130/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioCap.cpp.obj\033[K
+[1131/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioCall.cpp.obj\033[K
+[1132/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioHearingAid.cpp.obj\033[K
+[1133/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioCoordinatedSet.cpp.obj\033[K
+[1134/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioMedia.cpp.obj\033[K
+[1135/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/HWCDC.cpp.obj\033[K
+[1136/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioPipeline.cpp.obj\033[K
+[1137/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioProfiles.cpp.obj\033[K
+[1138/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioPlayer.cpp.obj\033[K
+[1139/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioRecorder.cpp.obj\033[K
+[1140/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioUnicastClient.cpp.obj\033[K
+[1141/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioMic.cpp.obj\033[K
+[1142/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioStream.cpp.obj\033[K
+[1143/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioUnicastServer.cpp.obj\033[K
+[1144/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/BLEAudioVolume.cpp.obj\033[K
+[1145/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/engine/BLEAudioEngineAssistant.c.obj\033[K
+[1146/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/engine/BLEAudioEngineBap.c.obj\033[K
+[1147/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/engine/BLEAudioEngine.c.obj\033[K
+[1148/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/engine/BLEAudioEngineCap.c.obj\033[K
+[1149/1230] Linking C static library esp-idf/esp_blockdev_util/libesp_blockdev_util.a\033[K
+[1150/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/engine/BLEAudioEngineProfiles.c.obj\033[K
+[1151/1230] Building C object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/BLEAudio/src/engine/BLEAudioEngineControl.c.obj\033[K
+[1152/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/libraries/ESP_Video/src/ESP_Video.cpp.obj\033[K
+[1153/1230] Linking C static library esp-idf/esphome__noise-c/libesphome__noise-c.a\033[K
+[1154/1230] Building C object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/main_task.c.obj\033[K
+[1155/1230] Building C object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/core/lwip_fast_select.c.obj\033[K
+[1156/1230] Building CXX object esp-idf/espressif__arduino-esp32/CMakeFiles/__idf_espressif__arduino-esp32.dir/cores/esp32/WString.cpp.obj\033[K
+[1157/1230] Building C object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esphome/ota/ota_esphome_inflate.c.obj\033[K
+[1158/1230] Linking C static library esp-idf/espressif__arduino-esp32/libespressif__arduino-esp32.a\033[K
+[1159/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/cmake_pch.hxx.gch\033[K
+[1160/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_buffer.cpp.obj\033[K
+[1161/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_overflow_buffer.cpp.obj\033[K
+[1162/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_frame_helper_noise.cpp.obj\033[K
+[1163/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_frame_helper.cpp.obj\033[K
+[1164/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_connection.cpp.obj\033[K
+[1165/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_pb2_service.cpp.obj\033[K
+[1166/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_pb2.cpp.obj\033[K
+[1167/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/list_entities.cpp.obj\033[K
+[1168/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/proto.cpp.obj\033[K
+[1169/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/subscribe_state.cpp.obj\033[K
+[1170/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/brmesh_proxy/brmesh_proxy.cpp.obj\033[K
+FAILED: esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/brmesh_proxy/brmesh_proxy.cpp.obj 
+ccache /data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ @esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/brmesh_proxy/brmesh_proxy.cpp.obj.rsp -MD -MT esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/brmesh_proxy/brmesh_proxy.cpp.obj -MF esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/brmesh_proxy/brmesh_proxy.cpp.obj.d -o esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/brmesh_proxy/brmesh_proxy.cpp.obj -c /data/build/brmesh-proxy/src/esphome/components/brmesh_proxy/brmesh_proxy.cpp
+In file included from \033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:1\033[K:
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.h:33:3:\033[K \033[Kerror: \033[K'\033[KBLEScan\033[K' does not name a type
+   33 |   \033[KBLEScan\033[K scan_;
+      |   \033[K^~~~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.h:34:3:\033[K \033[Kerror: \033[K'\033[KBLEAdvertising\033[K' does not name a type
+   34 |   \033[KBLEAdvertising\033[K advertising_;
+      |   \033[K^~~~~~~~~~~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:\033[K In member function '\033[Kvirtual void esphome::brmesh_proxy::BRMeshProxy::\033[Ksetup\033[K()\033[K':
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:35:8:\033[K \033[Kerror: \033[K'\033[KBLE\033[K' was not declared in this scope
+   35 |   if (!\033[KBLE\033[K.begin("")) {
+      |        \033[K^~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:40:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   40 |   this->\033[Kscan_\033[K = BLE.getScan();
+      |         \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:40:17:\033[K \033[Kerror: \033[K'\033[KBLE\033[K' was not declared in this scope
+   40 |   this->scan_ = \033[KBLE\033[K.getScan();
+      |                 \033[K^~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:41:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   41 |   this->\033[Kscan_\033[K.onResult([this](const BLEAdvertisedDevice &device) {
+      |         \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:41:37:\033[K \033[Kerror: \033[K'\033[KBLEAdvertisedDevice\033[K' does not name a type
+   41 |   this->scan_.onResult([this](const \033[KBLEAdvertisedDevice\033[K &device) {
+      |                                     \033[K^~~~~~~~~~~~~~~~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:\033[K In lambda function:
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:48:5:\033[K \033[Kerror: \033[Kexpected '\033[K{\033[K' before '\033[K;\033[K' token
+   48 |   })\033[K;\033[K
+      |     \033[K^\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:\033[K In member function '\033[Kvirtual void esphome::brmesh_proxy::BRMeshProxy::\033[Ksetup\033[K()\033[K':
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:48:5:\033[K \033[Kerror: \033[Kexpected '\033[K)\033[K' before '\033[K;\033[K' token
+   48 |   })\033[K;\033[K
+      |     \033[K^\033[K
+      |     \033[K)\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:41:23:\033[K \033[Knote: \033[Kto match this '\033[K(\033[K'
+   41 |   this->scan_.onResult\033[K(\033[K[this](const BLEAdvertisedDevice &device) {
+      |                       \033[K^\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:49:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   49 |   this->\033[Kscan_\033[K.setActiveScan(true);
+      |         \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:50:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   50 |   this->\033[Kscan_\033[K.setInterval(45);
+      |         \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:51:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   51 |   this->\033[Kscan_\033[K.setWindow(15);
+      |         \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:\033[K In member function '\033[Kvirtual void esphome::brmesh_proxy::BRMeshProxy::\033[Kloop\033[K()\033[K':
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:59:11:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kadvertising_\033[K'; did you mean '\033[Kadvertise_\033[K'?
+   59 |     this->\033[Kadvertising_\033[K.stop();
+      |           \033[K^~~~~~~~~~~~\033[K
+      |           \033[Kadvertise_\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:63:43:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   63 |   if (!this->advertising_frame_ && !this->\033[Kscan_\033[K.isScanning()) {
+      |                                           \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:64:11:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   64 |     this->\033[Kscan_\033[K.start(0, false);
+      |           \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:\033[K In member function '\033[Kvoid esphome::brmesh_proxy::BRMeshProxy::\033[Kadvertise_\033[K(const uint8_t*)\033[K':
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:80:13:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   80 |   if (this->\033[Kscan_\033[K.isScanning()) this->scan_.stop();
+      |             \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:80:39:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+   80 |   if (this->scan_.isScanning()) this->\033[Kscan_\033[K.stop();
+      |                                       \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:81:3:\033[K \033[Kerror: \033[K'\033[KBLEAdvertisementData\033[K' was not declared in this scope
+   81 |   \033[KBLEAdvertisementData\033[K data;
+      |   \033[K^~~~~~~~~~~~~~~~~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:82:3:\033[K \033[Kerror: \033[K'\033[Kdata\033[K' was not declared in this scope
+   82 |   \033[Kdata\033[K.setManufacturerData(0xfff0, frame, 24);
+      |   \033[K^~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:82:3:\033[K \033[Knote: \033[Ksuggested alternatives:
+In file included from \033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/unordered_map:44\033[K,
+                 from \033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/functional:65\033[K,
+                 from \033[K../managed_components/espressif__arduino-esp32/cores/esp32/HardwareSerial.h:49\033[K,
+                 from \033[K../managed_components/espressif__arduino-esp32/cores/esp32/Arduino.h:202\033[K,
+                 from \033[K../src/esphome/core/macros.h:7\033[K,
+                 from \033[K../src/esphome/core/defines.h:2\033[K,
+                 from \033[K/data/build/brmesh-proxy/src/esphome/core/pch_prefix.h:3\033[K,
+                 from \033[K./esp-idf/src/CMakeFiles/__idf_src.dir/cmake_pch.hxx:5\033[K,
+                 from \033[K<command-line>\033[K:
+\033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/bits/range_access.h:356:5:\033[K \033[Knote: \033[K  '\033[Kstd::data\033[K'
+  356 |     \033[Kdata\033[K(initializer_list<_Tp> __il) noexcept
+      |     \033[K^~~~\033[K
+In file included from \033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/bits/ranges_algobase.h:38\033[K,
+                 from \033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/bits/ranges_algo.h:38\033[K,
+                 from \033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/algorithm:65\033[K,
+                 from \033[K../managed_components/espressif__arduino-esp32/cores/esp32/Arduino.h:190\033[K:
+\033[K/data/cache/idf/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/bits/ranges_base.h:509:46:\033[K \033[Knote: \033[K  '\033[Kstd::ranges::_Cpo::data\033[K'
+  509 |     inline constexpr ranges::__access::_Data \033[Kdata\033[K{};
+      |                                              \033[K^~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:83:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kadvertising_\033[K'; did you mean '\033[Kadvertise_\033[K'?
+   83 |   this->\033[Kadvertising_\033[K.setAdvertisementData(data);
+      |         \033[K^~~~~~~~~~~~\033[K
+      |         \033[Kadvertise_\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:84:9:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kadvertising_\033[K'; did you mean '\033[Kadvertise_\033[K'?
+   84 |   this->\033[Kadvertising_\033[K.start();
+      |         \033[K^~~~~~~~~~~~\033[K
+      |         \033[Kadvertise_\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:\033[K In member function '\033[Kvoid esphome::brmesh_proxy::BRMeshProxy::\033[Krestart_scan_\033[K()\033[K':
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:109:14:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+  109 |   if (!this->\033[Kscan_\033[K.isScanning()) this->scan_.start(0, false);
+      |              \033[K^~~~~\033[K
+\033[K../src/esphome/components/brmesh_proxy/brmesh_proxy.cpp:109:40:\033[K \033[Kerror: \033[K'\033[Kclass esphome::brmesh_proxy::BRMeshProxy\033[K' has no member named '\033[Kscan_\033[K'
+  109 |   if (!this->scan_.isScanning()) this->\033[Kscan_\033[K.start(0, false);
+      |                                        \033[K^~~~~\033[K
+
+[1171/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/atexit_stubs.cpp.obj\033[K
+[1172/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/api/api_server.cpp.obj\033[K
+[1173/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/crash_handler.cpp.obj\033[K
+[1174/1230] Building CXX object esp-idf/src/CMakeFiles/__idf_src.dir/esphome/components/esp32/core.cpp.obj\033[K
+[1175/1230] Generating esp-idf/esp_system/ld/sections.ld\033[K
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /data/cache/idf/frameworks/6.1.1/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+ninja: build stopped: subcommand failed.
+ERROR ninja all size failed with exit code 1

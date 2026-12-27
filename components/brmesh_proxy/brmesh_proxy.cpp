@@ -28,6 +28,7 @@ void BRMeshProxy::setup() {
     this->mark_failed();
     return;
   }
+  ESP_LOGI(TAG, "UDP listener bound to port %u", this->listen_port_);
   this->controller_address_.sin_family = AF_INET;
   this->controller_address_.sin_port = htons(this->controller_port_);
   this->controller_address_.sin_addr.s_addr = inet_addr(this->controller_host_.c_str());
@@ -71,8 +72,17 @@ void BRMeshProxy::receive_commands_() {
   socklen_t source_length = sizeof(source);
   int packet_size = recvfrom(this->udp_socket_, packet, sizeof(packet), 0,
                              reinterpret_cast<sockaddr *>(&source), &source_length);
-  if (packet_size != 28) return;
-  if (memcmp(packet, MAGIC, 4) != 0) return;
+  if (packet_size < 0) return;
+  ESP_LOGI(TAG, "Received UDP packet (%d bytes)", packet_size);
+  if (packet_size != 28) {
+    ESP_LOGW(TAG, "Ignoring UDP packet with unexpected size: %d", packet_size);
+    return;
+  }
+  if (memcmp(packet, MAGIC, 4) != 0) {
+    ESP_LOGW(TAG, "Ignoring UDP packet with invalid BRM1 header");
+    return;
+  }
+  ESP_LOGI(TAG, "Received BRMesh command; advertising it over BLE");
   this->advertise_(packet + 4);
 }
 
@@ -82,6 +92,7 @@ void BRMeshProxy::advertise_(const uint8_t *frame) {
   data.setManufacturerData(0xfff0, frame, 24);
   this->advertising_.setAdvertisementData(data);
   this->advertising_.start();
+  ESP_LOGI(TAG, "BLE advertisement started for %u ms", this->advertise_milliseconds_);
   this->advertise_until_ = millis() + this->advertise_milliseconds_;
   this->advertising_frame_ = true;
 }
@@ -100,9 +111,10 @@ void BRMeshProxy::forward_advertisement_(const std::string &manufacturer_data, i
   packet[4] = 'A';
   packet[5] = static_cast<uint8_t>(constrain(rssi, -127, 0));
   memcpy(packet + 6, payload, 24);
-  sendto(this->udp_socket_, packet, sizeof(packet), 0,
+  int sent = sendto(this->udp_socket_, packet, sizeof(packet), 0,
          reinterpret_cast<const sockaddr *>(&this->controller_address_),
          sizeof(this->controller_address_));
+  ESP_LOGI(TAG, "Forwarded BLE advertisement to controller (%d bytes, RSSI %d)", sent, rssi);
 }
 
 void BRMeshProxy::restart_scan_() {
