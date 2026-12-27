@@ -3,7 +3,6 @@ import esphome.config_validation as cv
 from esphome.const import CONF_ID
 
 DEPENDENCIES = ["wifi"]
-AUTO_LOAD = ["esp32_ble_tracker"]
 
 brmesh_ns = cg.esphome_ns.namespace("brmesh_proxy")
 BRMeshProxy = brmesh_ns.class_("BRMeshProxy", cg.Component)

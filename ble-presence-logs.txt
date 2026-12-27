@@ -1,0 +1,58 @@
+[11:55:35][I][logger:159]: Log initialized
+[11:55:35][I][app:077]: Running through setup()
+[11:55:35][W][component:290]: api set Warning flag: waiting for client connection
+[11:55:35][I][brmesh_proxy:052]: Ready; controller 192.168.0.38:18181, listen UDP 18182
+[11:55:35][I][app:134]: setup() finished successfully!
+[11:55:35][E][BT_LOG:000]: E (532) BT_LOG: Bluedroid already initialised
+[11:55:35][E][esp32_ble:393]: esp_bluedroid_init failed: 259
+[11:55:35][E][esp32_ble:689]: Could not be set up
+[11:55:35]ESP-ROM:esp32c3-api1-20210207
+[11:55:35]Build:Feb  7 2021
+[11:55:35]rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+[11:55:35]Saved PC:0x40389380
+[11:55:35]SPIWP:0xee
+[11:55:35]mode:DIO, clock div:1
+[11:55:35]load:0x3fcd5830,len:0x1174
+[11:55:35]load:0x403cbf10,len:0x1168
+[11:55:35]load:0x403ce710,len:0x2fd8
+[11:55:35]entry 0x403cbf1a
+[11:55:35]I (24) boot: ESP-IDF v6.1.1 2nd stage bootloader
+[11:55:35]I (24) boot: chip revision: v0.4
+[11:55:35]I (25) boot.esp32c3: SPI Speed      : 80MHz
+[11:55:35]I (25) boot.esp32c3: SPI Mode       : DIO
+[11:55:35]I (25) boot.esp32c3: SPI Flash Size : 4MB
+[11:55:35]I (25) boot: Partition Table:
+[11:55:35]I (25) boot: ## Label            Usage          Type ST Offset   Length
+[11:55:35]I (25) boot:  0 otadata          OTA data         01 00 00009000 00002000
+[11:55:35]I (26) boot:  1 phy_init         RF data          01 01 0000b000 00001000
+[11:55:35]I (26) boot:  2 app0             OTA app          00 10 00010000 001c0000
+[11:55:35]I (26) boot:  3 app1             OTA app          00 11 001d0000 001c0000
+[11:55:35]I (26) boot:  4 eeprom           Unknown data     01 99 00390000 00001000
+[11:55:35]I (27) boot:  5 spiffs           Unknown data     01 82 00391000 0000f000
+[11:55:35]I (27) boot:  6 nvs              WiFi data        01 02 003a0000 00060000
+[11:55:35]I (27) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=2d078h (184440) map
+[11:55:35]I (58) esp_image: segment 1: paddr=0003d0a0 vaddr=3fc93a00 size=02f78h ( 12152) load
+[11:55:35]I (60) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=f5228h (1004072) map
+[11:55:35]I (224) esp_image: segment 3: paddr=00135250 vaddr=3fc96978 size=0025ch (   604) load
+[11:55:35]I (224) esp_image: segment 4: paddr=001354b4 vaddr=40380000 size=13968h ( 80232) load
+[11:55:35]I (240) esp_image: segment 5: paddr=00148e24 vaddr=50000000 size=00024h (    36) load
+[11:55:35]I (246) boot: Loaded app from partition at offset 0x10000
+[11:55:36][I][logger:159]: Log initialized
+[11:55:36][I][app:077]: Running through setup()
+[11:55:36][W][component:290]: api set Warning flag: waiting for client connection
+[11:55:36][I][brmesh_proxy:052]: Ready; controller 192.168.0.38:18181, listen UDP 18182
+[11:55:36][I][app:134]: setup() finished successfully!
+[11:55:36][E][BT_LOG:000]: E (488) BT_LOG: Bluedroid already initialised
+[11:55:36][E][esp32_ble:393]: esp_bluedroid_init failed: 259
+[11:55:36][E][esp32_ble:689]: Could not be set up
+[11:55:36][E][component:204]: esp32_ble was marked as failed
+[11:55:36][E][component:312]: esp32_ble set Error flag: unspecified
+[11:55:36][W][component:290]: wifi set Warning flag: scanning for networks
+[11:55:36][I][app:167]: ESPHome version 2026.12.2 compiled on 2026-12-27 11:53:17 -0700
+[11:55:36][I][app:174]: ESP32 Chip: ESP32-C3 rev0.4, 1 core(s)
+[11:55:36][W][app:192]: Set flash_chip: generic under esp32 > framework > advanced to save IRAM
+[11:55:36][E][component:143]:   esp32_ble is marked FAILED: unspecified
+[11:55:44][I][wifi:1717]: - 'Kyguy-Wifi-Range' (8A:91:E3:42:09:84) ▂▄▆█
+[11:55:44][I][wifi:1347]: Connecting to 'Kyguy-Wifi-Range' (8A:91:E3:42:09:84) (priority 0, attempt 1/2 in phase SCAN_CONNECTING)...
+[11:55:44][I][wifi:1867]: Connected
+[11:55:44][W][component:326]: wifi cleared Warning flag
