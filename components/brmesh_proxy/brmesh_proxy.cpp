@@ -93,12 +93,28 @@ void BRMeshProxy::receive_commands_() {
 }
 
 void BRMeshProxy::advertise_(const uint8_t *frame) {
-  if (this->scan_.isScanning()) this->scan_.stop();
+  if (this->scan_.isScanning()) {
+    this->scan_.stop();
+    uint32_t deadline = millis() + 250;
+    while (this->scan_.isScanning() && millis() < deadline) delay(1);
+    if (this->scan_.isScanning()) {
+      ESP_LOGW(TAG, "BLE scan did not stop before advertising");
+      return;
+    }
+  }
   // Replace the payload only after stopping the previous advertisement. The
   // controller can send repeated command packets while the prior frame is
   // still active, and Arduino BLE does not reliably replace an active legacy
   // advertisement in place.
-  if (this->advertising_frame_) this->advertising_.stop();
+  if (this->advertising_frame_ || this->advertising_.isAdvertising()) {
+    this->advertising_.stop();
+    uint32_t deadline = millis() + 250;
+    while (this->advertising_.isAdvertising() && millis() < deadline) delay(1);
+    if (this->advertising_.isAdvertising()) {
+      ESP_LOGW(TAG, "BLE advertisement did not stop before replacement");
+      return;
+    }
+  }
   BLEAdvertisementData data;
   // Feed NimBLE the exact 31-byte legacy payload used by the host raw-HCI
   // advertiser: 02 01 02 1b ff f0 ff followed by the FastCon frame.
