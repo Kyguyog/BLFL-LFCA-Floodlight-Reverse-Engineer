@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to BRMesh Floodlights",
+        "description": "Enter the local HTTP address of the BRMesh Floodlight Controller app.",
+        "data": {
+          "url": "Controller URL",
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the BRMesh controller."
+    }
+  }
+}

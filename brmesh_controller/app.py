@@ -34,7 +34,7 @@ from brmesh_protocol import (
 )
 
 
-VERSION = "0.8.2"
+VERSION = "0.8.3"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 LOG = logging.getLogger("brmesh-controller")
 

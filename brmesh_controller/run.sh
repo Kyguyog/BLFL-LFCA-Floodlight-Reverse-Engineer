@@ -11,5 +11,17 @@ fi
 export BRMESH_API_PORT="$(bashio::config 'api_port')"
 export BRMESH_API_TOKEN="$(bashio::config 'api_token')"
 
+# Install the bundled native integration. HACS is not required. The app owns
+# this domain directory so stale files from an older bundled version cannot
+# remain after an update.
+if [ -d /config ]; then
+    mkdir -p /config/custom_components
+    rm -rf /config/custom_components/brmesh
+    cp -a /app/integration/brmesh /config/custom_components/brmesh
+    bashio::log.info "Installed bundled BRMesh Home Assistant integration"
+else
+    bashio::log.error "Home Assistant config is not mounted; native integration was not installed"
+fi
+
 bashio::log.info "Starting BRMesh controller using raw HCI on hci${BRMESH_ADAPTER_INDEX}"
 exec /opt/brmesh-venv/bin/python3 /app/app.py

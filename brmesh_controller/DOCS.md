@@ -10,10 +10,12 @@ fixed-white LEDs. Brightness and power retain the most recently selected mode.
 
 ## Before installing
 
-Install the `custom_components/brmesh` integration, add it from Home Assistant's
-Integrations page, and enter the add-on URL (port 8099 by default). Configure an
-API token in the app and in the integration if the API is not kept on a trusted
-local network.
+The app automatically installs its bundled `brmesh` integration into Home
+Assistant's `/config/custom_components` directory. After the app starts for the
+first time, restart Home Assistant once, then add **BRMesh Floodlights** from
+the Integrations page and enter the app URL (port 8099 by default). HACS is not
+required. Configure an API token in the app and in the integration if the API
+is not kept on a trusted local network.
 
 The Home Assistant machine must have a local Bluetooth adapter that supports
 BLE advertising. An ESPHome Bluetooth proxy cannot transmit these proprietary

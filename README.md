@@ -48,14 +48,10 @@ Home Assistant machine's local Bluetooth adapter and automatically binds lights
 found during an explicit pairing scan. See
 [`brmesh_controller/DOCS.md`](brmesh_controller/DOCS.md) for setup and options.
 
-After this repository is pushed to GitHub, add its URL to the Home Assistant
-App store as a custom repository. Install `custom_components/brmesh` into
-Home Assistant's `/config/custom_components/brmesh`, restart Home Assistant,
-and add the **BRMesh Floodlights** integration. Enter the add-on API URL
-(normally `http://<home-assistant-host>:8099`). No MQTT broker is required.
-
-The native integration can also be installed through HACS: add this repository
-as a custom **Integration** repository, install **BRMesh Floodlights**, restart
-Home Assistant, and add it from **Settings → Devices & services → Add
-Integration**. The Bluetooth controller app is still installed separately.
+After this repository is added to the Home Assistant App store as a custom
+repository, install the app and start it. The app automatically installs its
+bundled native integration into `/config/custom_components/brmesh`. Restart
+Home Assistant once after the app's first start, then add **BRMesh Floodlights**
+from **Settings → Devices & services → Add Integration**. No HACS or MQTT
+broker is required.
  

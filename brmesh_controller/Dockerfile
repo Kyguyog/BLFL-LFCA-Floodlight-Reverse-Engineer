@@ -6,6 +6,7 @@ RUN apk add --no-cache bluez bluez-btmgmt py3-dbus py3-gobject3 python3 \
 
 WORKDIR /app
 COPY app.py brmesh_protocol.py /app/
+COPY integration/brmesh /app/integration/brmesh
 COPY run.sh /
 RUN chmod a+x /run.sh
 
