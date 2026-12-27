@@ -106,7 +106,13 @@ void BRMeshProxy::advertise_(const uint8_t *frame) {
   memcpy(raw_data + 7, frame, 24);
   data.addRaw(raw_data, sizeof(raw_data));
   this->advertising_.setAdvertisementData(data);
-  this->advertising_.start();
+  BTStatus status = this->advertising_.start(this->advertise_milliseconds_);
+  if (!status) {
+    ESP_LOGE(TAG, "BLE advertisement rejected: %s", status.toString());
+    this->advertising_frame_ = false;
+    this->restart_scan_();
+    return;
+  }
   ESP_LOGI(TAG, "BLE advertisement started for %u ms", this->advertise_milliseconds_);
   this->advertise_until_ = millis() + this->advertise_milliseconds_;
   this->advertising_frame_ = true;
