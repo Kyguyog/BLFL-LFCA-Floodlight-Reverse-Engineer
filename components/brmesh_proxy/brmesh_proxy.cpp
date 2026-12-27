@@ -50,6 +50,7 @@ void BRMeshProxy::setup() {
   this->scan_.setActiveScan(true);
   this->scan_.setInterval(45);
   this->scan_.setWindow(15);
+  this->advertising_ = BLE.getAdvertising();
   // Match the host raw-HCI advertiser: ADV_NONCONN_IND, with the complete
   // FastCon frame in the primary advertisement and no scan response.
   this->advertising_.setType(BLEAdvType::NonConnectable);
