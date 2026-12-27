@@ -50,6 +50,10 @@ void BRMeshProxy::setup() {
   this->scan_.setActiveScan(true);
   this->scan_.setInterval(45);
   this->scan_.setWindow(15);
+  // Match the host raw-HCI advertiser: ADV_NONCONN_IND, with the complete
+  // FastCon frame in the primary advertisement and no scan response.
+  this->advertising_.setType(BLEAdvType::NonConnectable);
+  this->advertising_.setScanResponse(false);
   ESP_LOGI(TAG, "Ready; controller %s:%u, listen UDP %u", this->controller_host_.c_str(),
            this->controller_port_, this->listen_port_);
 }
@@ -88,7 +92,15 @@ void BRMeshProxy::receive_commands_() {
 
 void BRMeshProxy::advertise_(const uint8_t *frame) {
   if (this->scan_.isScanning()) this->scan_.stop();
+  // Replace the payload only after stopping the previous advertisement. The
+  // controller can send repeated command packets while the prior frame is
+  // still active, and Arduino BLE does not reliably replace an active legacy
+  // advertisement in place.
+  if (this->advertising_frame_) this->advertising_.stop();
   BLEAdvertisementData data;
+  // Match raw_advertisement(): AD Flags 0x02 (General Discoverable), followed
+  // by the 0xFFF0 manufacturer field and the 24-byte FastCon frame.
+  data.setFlags(BLEAdvFlag::GeneralDisc);
   data.setManufacturerData(0xfff0, frame, 24);
   this->advertising_.setAdvertisementData(data);
   this->advertising_.start();
