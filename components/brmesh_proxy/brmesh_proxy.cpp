@@ -86,10 +86,10 @@ void BRMeshProxy::loop() {
   // same callback that stops the other; NimBLE can report InvalidState during
   // that transition even though isScanning()/isAdvertising() are false.
   if (this->pending_frame_) {
+    // Let an active command finish its complete advertisement window. The
+    // queued command is started after advertise_until_ expires below.
     if (this->advertising_frame_) {
-      this->advertising_.stop();
-      this->advertising_frame_ = false;
-      this->radio_ready_at_ = millis() + 100;
+      return;
     } else if (this->scan_.isScanning()) {
       this->scan_.stop();
       this->radio_ready_at_ = millis() + 100;
