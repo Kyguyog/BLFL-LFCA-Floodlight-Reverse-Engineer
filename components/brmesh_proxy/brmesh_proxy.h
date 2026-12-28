@@ -50,6 +50,9 @@ class BRMeshProxy : public Component {
   uint8_t command_queue_head_{0};
   uint8_t command_queue_tail_{0};
   uint8_t command_queue_count_{0};
+  uint8_t last_received_frame_[24]{};
+  uint32_t last_received_at_{0};
+  bool have_last_received_frame_{false};
 };
 
 }  // namespace brmesh_proxy

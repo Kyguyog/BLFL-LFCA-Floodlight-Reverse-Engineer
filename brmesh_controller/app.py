@@ -108,7 +108,12 @@ class RemoteProxyTransport:
         # the original 28-byte BRM1 + frame packet format.
         packet = PROXY_MAGIC + (b"S" if scan else b"") + frame
         for target in self.targets:
-            self.socket.sendto(packet, target)
+            # UDP has no delivery guarantee. Send a short burst; the proxy
+            # deduplicates identical frames before placing them in its queue.
+            for attempt in range(3):
+                self.socket.sendto(packet, target)
+                if attempt != 2:
+                    time.sleep(0.02)
 
     def receive(self) -> None:
         while True:

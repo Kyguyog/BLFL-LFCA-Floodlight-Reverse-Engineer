@@ -128,10 +128,19 @@ void BRMeshProxy::receive_commands_() {
 }
 
 void BRMeshProxy::start_advertising_(const uint8_t *frame, bool pairing_scan) {
+  if (this->have_last_received_frame_ &&
+      memcmp(this->last_received_frame_, frame, sizeof(this->last_received_frame_)) == 0 &&
+      millis() - this->last_received_at_ < 2000) {
+    ESP_LOGD(TAG, "Ignoring duplicate BLE command retransmission");
+    return;
+  }
   if (this->command_queue_count_ >= COMMAND_QUEUE_SIZE) {
     ESP_LOGW(TAG, "Command queue full; dropping BLE command");
     return;
   }
+  memcpy(this->last_received_frame_, frame, sizeof(this->last_received_frame_));
+  this->last_received_at_ = millis();
+  this->have_last_received_frame_ = true;
   memcpy(this->command_queue_[this->command_queue_tail_], frame, 24);
   this->command_queue_scan_[this->command_queue_tail_] = pairing_scan;
   this->command_queue_tail_ = (this->command_queue_tail_ + 1) % COMMAND_QUEUE_SIZE;
