@@ -25,7 +25,7 @@ class BRMeshProxy : public Component {
 
   void receive_commands_();
   void advertise_(const uint8_t *frame);
-  void start_advertising_(const uint8_t *frame);
+  void start_advertising_(const uint8_t *frame, bool pairing_scan = false);
   void forward_advertisement_(const std::string &manufacturer_data, int rssi);
   void restart_scan_();
 
@@ -44,6 +44,12 @@ class BRMeshProxy : public Component {
   bool pending_frame_{false};
   bool scan_after_advertise_{false};
   uint8_t pending_frame_data_[24]{};
+  static constexpr uint8_t COMMAND_QUEUE_SIZE = 16;
+  uint8_t command_queue_[COMMAND_QUEUE_SIZE][24]{};
+  bool command_queue_scan_[COMMAND_QUEUE_SIZE]{};
+  uint8_t command_queue_head_{0};
+  uint8_t command_queue_tail_{0};
+  uint8_t command_queue_count_{0};
 };
 
 }  // namespace brmesh_proxy

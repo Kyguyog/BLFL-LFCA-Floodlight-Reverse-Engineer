@@ -74,6 +74,14 @@ void BRMeshProxy::loop() {
     this->radio_ready_at_ = millis() + 100;
   }
 
+  if (!this->pending_frame_ && this->command_queue_count_ != 0) {
+    memcpy(this->pending_frame_data_, this->command_queue_[this->command_queue_head_], 24);
+    this->scan_after_advertise_ = this->command_queue_scan_[this->command_queue_head_];
+    this->command_queue_head_ = (this->command_queue_head_ + 1) % COMMAND_QUEUE_SIZE;
+    this->command_queue_count_--;
+    this->pending_frame_ = true;
+  }
+
   // BLE scan and advertising share the controller.  Do not start one in the
   // same callback that stops the other; NimBLE can report InvalidState during
   // that transition even though isScanning()/isAdvertising() are false.
@@ -86,7 +94,7 @@ void BRMeshProxy::loop() {
       this->scan_.stop();
       this->radio_ready_at_ = millis() + 100;
     } else if (millis() >= this->radio_ready_at_) {
-      this->start_advertising_(this->pending_frame_data_);
+      this->advertise_(this->pending_frame_data_);
       this->pending_frame_ = false;
     }
   } else if (this->scan_after_advertise_ && !this->advertising_frame_ &&
@@ -116,13 +124,18 @@ void BRMeshProxy::receive_commands_() {
     return;
   }
   ESP_LOGI(TAG, "Received BRMesh command; advertising it over BLE");
-  this->scan_after_advertise_ = pairing_scan;
-  this->advertise_(packet + (pairing_scan ? 5 : 4));
+  this->start_advertising_(packet + (pairing_scan ? 5 : 4), pairing_scan);
 }
 
-void BRMeshProxy::start_advertising_(const uint8_t *frame) {
-  memcpy(this->pending_frame_data_, frame, sizeof(this->pending_frame_data_));
-  this->pending_frame_ = true;
+void BRMeshProxy::start_advertising_(const uint8_t *frame, bool pairing_scan) {
+  if (this->command_queue_count_ >= COMMAND_QUEUE_SIZE) {
+    ESP_LOGW(TAG, "Command queue full; dropping BLE command");
+    return;
+  }
+  memcpy(this->command_queue_[this->command_queue_tail_], frame, 24);
+  this->command_queue_scan_[this->command_queue_tail_] = pairing_scan;
+  this->command_queue_tail_ = (this->command_queue_tail_ + 1) % COMMAND_QUEUE_SIZE;
+  this->command_queue_count_++;
   if (this->scan_.isScanning() || this->advertising_frame_)
     this->radio_ready_at_ = millis() + 100;
 }
